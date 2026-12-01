@@ -218,13 +218,11 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
 .archive-results .archive-count { margin-top: 0; }
 .article-page .essay-title, .article-page .essay-photo { max-width: none; }
 .article-page .essay-photo img { aspect-ratio: 2.25; object-position: 50% 45%; }
-.essay-reading { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.8fr); gap: 1.5rem; border-top: 1px solid var(--stone); padding-top: 1.35rem; }
-.essay-reading .prose { margin-left: 0; }
-.essay-byline { color: var(--accent); font: .8rem/1.6 var(--mono); }
+.essay-reading { border-top: 1px solid var(--stone); padding-top: 1.35rem; }
 .books-grid { background: var(--panel); border-block: 1px solid var(--heading); padding: clamp(1rem, 3vw, 2.5rem); }
 .book-cover { border-bottom: 0; }
 @media (max-width: 700px) {
-  .inside-page .page-intro, .archive-index, .essay-reading { grid-template-columns: 1fr; }
+  .inside-page .page-intro, .archive-index { grid-template-columns: 1fr; }
   .inside-page .page-intro .lede { margin-top: .4rem; padding-left: .75rem; }
   .archive-index .filters { display: grid; }
   .article-page .essay-photo img { aspect-ratio: 1.52; }

@@ -98,7 +98,7 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 }
 
 function headline(title, description, label) {
-  return `<header class="page-intro">${label ? '<p class="eyebrow">' + escape(label) + '</p>' : ''}<h1>${escape(title)}</h1><p class="lede">${escape(description)}</p></header>`;
+  return `<header class="page-intro">${label ? '<p class="eyebrow">' + escape(label) + '</p>' : ''}<h1>${escape(title)}</h1>${description ? '<p class="lede">' + escape(description) + '</p>' : ''}</header>`;
 }
 
 function cover(article, extra = '') {
@@ -154,14 +154,14 @@ const home = `<div class="front-spread">
 </div>`;
 write('index.html', page({title:owner, path:'/', description:'The personal site of Christiana Wong, with writing, a bookshelf, and creative experiments.', body:home}));
 
-const archive = headline('Occasional writing', 'Essays and notes by Christiana Wong.') +
+const archive = headline('Occasional writing') +
   (featured ? `<section><header class="section-head"><h2>Featured</h2></header>${feature(featured)}</section>` : '') +
   `<section class="archive" aria-labelledby="archive-heading"><header class="section-head"><h2 id="archive-heading">Archive</h2></header>
   <div class="archive-index"><form class="filters" role="search" aria-label="Filter writing" hidden><label>Search writing<input type="search" id="writing-query" placeholder="Search by title or text"></label>
   <label>Category<select id="writing-category"><option value="">All categories</option>${categories.map(category => '<option>' + escape(category) + '</option>').join('')}</select></label></form>
   <div class="archive-results"><p class="archive-count" aria-live="polite"></p><p class="archive-empty" hidden>No pieces match your search.</p>
   <ul class="writing-list">${articles.map(article => writingRow(article, true)).join('')}</ul></div></div></section>`;
-write('writing/index.html', page({title:'Writing', path:'/writing/', description:'Browse the essays and notes of Christiana Wong.', body:archive}));
+write('writing/index.html', page({title:'Writing', path:'/writing/', description:'Occasional essays and notes.', body:archive}));
 
 for (const [i, article] of articles.entries()) {
   const adjacent = [['Previous',articles[i+1]], ['Next',articles[i-1]]].filter(([,value]) => value);
@@ -170,7 +170,7 @@ for (const [i, article] of articles.entries()) {
   <article class="essay">
     <header class="essay-title"><a class="text-link" href="/writing/">Writing archive</a><p class="eyebrow">${metadata(article)}</p><h1>${escape(article.title)}</h1></header>
     ${article.cover ? '<figure class="essay-photo">' + cover(article) + (article.caption ? '<figcaption>' + escape(article.caption) + '</figcaption>' : '') + '</figure>' : ''}
-    <div class="essay-reading"><p class="essay-byline">Christiana Wong</p><div class="prose" data-essay-body>${article.body}</div></div>
+    <div class="essay-reading"><div class="prose" data-essay-body>${article.body}</div></div>
   </article>
   ${adjacent.length ? '<nav class="article-nav" aria-label="Adjacent articles">' + adjacent.map(([label,item]) => '<a href="' + item.path + '"><span class="eyebrow">' + label + '</span><strong>' + escape(item.title) + '</strong></a>').join('') + '</nav>' : ''}
   ${related.length ? '<section class="archive"><header class="section-head"><h2>Related writing</h2></header><ul class="writing-list">' + related.map(item => writingRow(item)).join('') + '</ul></section>' : ''}`;
@@ -258,7 +258,7 @@ const nowBody = headline('Now', 'What I’m up to these days.') +
     '<div><dt>' + escape(key) + '</dt><dd>' + (value ? escape(value) : 'To be updated.') + '</dd></div>').join('')}</dl>`;
 write('now/index.html', page({title:'Now', path:'/now/', description:'A short update from Christiana Wong.', body:nowBody}));
 
-const biography = headline('A bit about me', 'Christiana Wong, also known as Christy.', 'About') +
+const biography = headline('A bit about me', '', 'About') +
   `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>I worked as a data engineer at Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. I’ve lived in New York and San Francisco.</p>
   </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
@@ -273,7 +273,7 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
   urls.map(url => '<url><loc>' + domain + url + '</loc></url>').join('\n') + '\n</urlset>\n');
 write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + domain + '/sitemap.xml\n');
 write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>' +
-  '<title>Christiana Wong · Writing</title><link>' + domain + '/writing/</link><description>Essays and notes by Christiana Wong.</description><language>en</language>' +
+  '<title>Christiana Wong · Writing</title><link>' + domain + '/writing/</link><description>Occasional essays and notes.</description><language>en</language>' +
   '<atom:link href="' + domain + '/feed.xml" rel="self" type="application/rss+xml"/>' + articles.map(article =>
     '<item><title>' + escape(article.title) + '</title><link>' + domain + article.path + '</link><guid>' + domain + article.path + '</guid>' +
     '<description>' + escape(article.description) + '</description><category>' + escape(article.category) + '</category>' +
