@@ -14,7 +14,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const arrow = '<svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>';
-const nav = [['Bookshelf','/bookshelf/'], ['Playground','/playground/'], ['About','/about/']];
+const nav = [['Writing','/writing/'], ['Bookshelf','/bookshelf/'], ['Playground','/playground/'], ['About','/about/']];
 const articles = readdirSync('_editorial/published').filter(file => file.endsWith('.md')).map(file => {
   const input = readFileSync('_editorial/published/' + file, 'utf8');
   const match = input.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -83,13 +83,14 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header shell">
   <a class="masthead" href="/"${path === '/' ? ' aria-current="page"' : ''}>christiana wong.</a>
-  <nav aria-label="Main navigation">${nav.map(([label, href]) =>
-    `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+  <nav aria-label="Main navigation">${nav
+    .filter(([, href]) => !path.startsWith(href) && (path !== '/' || href !== '/writing/'))
+    .map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
   <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.6 15.3A9 9 0 0 1 8.7 3.4 9 9 0 1 0 20.6 15.3Z"/></svg></button>
 </header>
 <main id="main" class="shell" tabindex="-1">${body}</main>
 <footer class="site-footer shell" id="contact">
-  <nav aria-label="Contact and feeds">${socialLinks}<a href="/feed.xml">RSS</a></nav>
+  <nav aria-label="Contact and feeds"${path === '/about/' ? ' id="contact-note"' : ''}>${socialLinks}<a href="/feed.xml">RSS</a></nav>
 </footer>
 </body>
 </html>
@@ -261,8 +262,7 @@ const biography = headline('A bit about me', 'Christiana Wong, also known as Chr
   `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>I worked as a data engineer at Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. I’ve lived in New York and San Francisco.</p>
   </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
-  <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>
-  <section class="about-note" id="contact-note"><h2>Links</h2><p class="inline-links">${socialLinks}</p></section>`;
+  <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>`;
 write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
 
 write('404.html', page({title:'Page not found', path:'/404.html', description:'This page has wandered off.', noindex:true,
