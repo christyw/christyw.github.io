@@ -201,7 +201,6 @@ const playground = headline('Playground') + `
     ${lookingArtwork(true)}
     <div class="play-panel">
       <p class="play-question">Where did your eye go first?</p>
-      <p>Pick a detail in your head. Then try looking at the painting through two different labels.</p>
       <div data-looking-controls hidden>
         <button type="button" data-reveal aria-controls="art-labels" aria-expanded="false">Reveal the labels</button>
         <div id="art-labels" hidden>
@@ -218,7 +217,6 @@ const playground = headline('Playground') + `
   <div class="play-gallery play-gallery--smaller">
     ${lookingArtwork(false)}
     <div class="play-panel">
-      <p>Stay with the painting for one minute. Start wherever your attention lands.</p>
       <div data-minute-controls hidden>
         <div class="play-clock" data-timer role="timer" aria-label="Time remaining">1:00</div>
         <p class="play-question" data-prompt aria-live="polite"></p>
@@ -230,7 +228,6 @@ const playground = headline('Playground') + `
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>
-  <p class="play-intro">Take something you’re putting off and turn it into a step you could do right now.</p>
   <form class="play-task" data-small-task hidden>
     <div><label for="big-task">What are you putting off?</label><input id="big-task" name="task" placeholder="Work on my taxes" maxlength="160" required></div>
     <div><label for="small-step">What’s the first thing you could physically do?</label><input id="small-step" name="step" placeholder="Find one W-2" maxlength="160" required></div>

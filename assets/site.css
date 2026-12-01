@@ -226,7 +226,7 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
 .play-gallery--smaller { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); }
 .play-artwork img { width: 100%; }
 .play-panel { padding-block: .65rem; max-width: 43ch; }
-.play-panel > p + p, .play-panel [data-looking-controls], .play-panel [data-minute-controls] { margin-top: 1rem; }
+.play-panel [data-looking-controls] { margin-top: 1rem; }
 .play-question { font-weight: 650; font-size: clamp(1rem, 2vw, 1.25rem); }
 .play-panel details { border-bottom: 1px solid var(--stone); padding-block: .6rem; }
 .play-panel details:first-child { margin-top: .6rem; }
@@ -236,7 +236,6 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
 .play-station button:disabled { cursor: default; opacity: .6; }
 .play-clock { font: 550 clamp(2.2rem, 6vw, 4.4rem)/1.15 var(--mono); color: var(--accent); margin-bottom: .65rem; }
 .play-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
-.play-intro { max-width: 53ch; }
 .play-task, .play-advice { margin-top: 1rem; background: var(--panel); padding: clamp(1rem, 4vw, 2.3rem); max-width: 52rem; }
 .play-task label { margin-bottom: .35rem; }
 .play-task input { width: 100%; color: var(--ink); background: var(--paper); border: 1px solid var(--stone); border-radius: 0; padding: .62rem .78rem; }
