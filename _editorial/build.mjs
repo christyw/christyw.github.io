@@ -14,7 +14,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const arrow = '<svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>';
-const nav = [['Bookshelf','/bookshelf/'], ['Playground','/playground/'], ['About','/about/']];
+const nav = [['Writing','/writing/'], ['Bookshelf','/bookshelf/'], ['Playground','/playground/'], ['About','/about/']];
 const articles = readdirSync('_editorial/published').filter(file => file.endsWith('.md')).map(file => {
   const input = readFileSync('_editorial/published/' + file, 'utf8');
   const match = input.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -83,21 +83,22 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header shell">
   <a class="masthead" href="/"${path === '/' ? ' aria-current="page"' : ''}>christiana wong.</a>
-  <nav aria-label="Main navigation">${nav.map(([label, href]) =>
-    `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+  <nav aria-label="Main navigation">${nav
+    .filter(([, href]) => !path.startsWith(href) && (path !== '/' || href !== '/writing/'))
+    .map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
   <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.6 15.3A9 9 0 0 1 8.7 3.4 9 9 0 1 0 20.6 15.3Z"/></svg></button>
 </header>
 <main id="main" class="shell" tabindex="-1">${body}</main>
 <footer class="site-footer shell" id="contact">
-  <nav aria-label="Contact and feeds">${socialLinks}<a href="/feed.xml">RSS</a></nav>
+  <nav aria-label="Contact and feeds"${path === '/about/' ? ' id="contact-note"' : ''}>${socialLinks}<a href="/feed.xml">RSS</a></nav>
 </footer>
 </body>
 </html>
 `;
 }
 
-function headline(title, description, label) {
-  return `<header class="page-intro">${label ? '<p class="eyebrow">' + escape(label) + '</p>' : ''}<h1>${escape(title)}</h1><p class="lede">${escape(description)}</p></header>`;
+function headline(title, label) {
+  return `<header class="page-intro">${label ? '<p class="eyebrow">' + escape(label) + '</p>' : ''}<h1>${escape(title)}</h1></header>`;
 }
 
 function cover(article, extra = '') {
@@ -153,14 +154,14 @@ const home = `<div class="front-spread">
 </div>`;
 write('index.html', page({title:owner, path:'/', description:'The personal site of Christiana Wong, with writing, a bookshelf, and creative experiments.', body:home}));
 
-const archive = headline('Occasional writing', 'Essays and notes by Christiana Wong.') +
+const archive = headline('Occasional writing') +
   (featured ? `<section><header class="section-head"><h2>Featured</h2></header>${feature(featured)}</section>` : '') +
   `<section class="archive" aria-labelledby="archive-heading"><header class="section-head"><h2 id="archive-heading">Archive</h2></header>
   <div class="archive-index"><form class="filters" role="search" aria-label="Filter writing" hidden><label>Search writing<input type="search" id="writing-query" placeholder="Search by title or text"></label>
   <label>Category<select id="writing-category"><option value="">All categories</option>${categories.map(category => '<option>' + escape(category) + '</option>').join('')}</select></label></form>
   <div class="archive-results"><p class="archive-count" aria-live="polite"></p><p class="archive-empty" hidden>No pieces match your search.</p>
   <ul class="writing-list">${articles.map(article => writingRow(article, true)).join('')}</ul></div></div></section>`;
-write('writing/index.html', page({title:'Writing', path:'/writing/', description:'Browse the essays and notes of Christiana Wong.', body:archive}));
+write('writing/index.html', page({title:'Writing', path:'/writing/', description:'Occasional essays and notes.', body:archive}));
 
 for (const [i, article] of articles.entries()) {
   const adjacent = [['Previous',articles[i+1]], ['Next',articles[i-1]]].filter(([,value]) => value);
@@ -169,7 +170,7 @@ for (const [i, article] of articles.entries()) {
   <article class="essay">
     <header class="essay-title"><a class="text-link" href="/writing/">Writing archive</a><p class="eyebrow">${metadata(article)}</p><h1>${escape(article.title)}</h1></header>
     ${article.cover ? '<figure class="essay-photo">' + cover(article) + (article.caption ? '<figcaption>' + escape(article.caption) + '</figcaption>' : '') + '</figure>' : ''}
-    <div class="essay-reading"><p class="essay-byline">Christiana Wong</p><div class="prose" data-essay-body>${article.body}</div></div>
+    <div class="essay-reading"><div class="prose" data-essay-body>${article.body}</div></div>
   </article>
   ${adjacent.length ? '<nav class="article-nav" aria-label="Adjacent articles">' + adjacent.map(([label,item]) => '<a href="' + item.path + '"><span class="eyebrow">' + label + '</span><strong>' + escape(item.title) + '</strong></a>').join('') + '</nav>' : ''}
   ${related.length ? '<section class="archive"><header class="section-head"><h2>Related writing</h2></header><ul class="writing-list">' + related.map(item => writingRow(item)).join('') + '</ul></section>' : ''}`;
@@ -177,7 +178,7 @@ for (const [i, article] of articles.entries()) {
 }
 
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
-  body:headline('Books I’ve kept', profile.booksIntroduction, 'Bookshelf') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul>`}));
+  body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul><p class="bookshelf-note">${escape(profile.booksIntroduction)}</p>`}));
 
 function lookingArtwork(reveal) {
   const credit = '<a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain';
@@ -187,7 +188,7 @@ function lookingArtwork(reveal) {
   </figure>`;
 }
 
-const playground = headline('Playground', 'A few things to try when you have a minute.') + `
+const playground = headline('Playground') + `
 <nav class="play-index" aria-label="Playground experiments">
   <a href="#look">Look Before the Label</a>
   <a href="#minute">One Minute With a Painting</a>
@@ -251,29 +252,28 @@ const playground = headline('Playground', 'A few things to try when you have a m
 <noscript><p>Enable JavaScript for the interactive controls.</p></noscript>`;
 write('playground/index.html', page({title:'Playground', path:'/playground/', description:'Four small experiments in art, attention, and getting started.', body:playground, script:'/assets/playground.js'}));
 
-const nowBody = headline('Now', 'What I’m up to these days.') +
+const nowBody = headline('Now') +
   `<p class="eyebrow now-date">Last updated <time datetime="${escape(now.updated)}">${calendar(now.updated)}</time></p>
   <dl class="now-list">${Object.entries(now.sections).map(([key,value]) =>
     '<div><dt>' + escape(key) + '</dt><dd>' + (value ? escape(value) : 'To be updated.') + '</dd></div>').join('')}</dl>`;
 write('now/index.html', page({title:'Now', path:'/now/', description:'A short update from Christiana Wong.', body:nowBody}));
 
-const biography = headline('A bit about me', 'Christiana Wong, also known as Christy.', 'About') +
+const biography = headline('A bit about me') +
   `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>I worked as a data engineer at Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. I’ve lived in New York and San Francisco.</p>
   </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
-  <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>
-  <section class="about-note" id="contact-note"><h2>Links</h2><p class="inline-links">${socialLinks}</p></section>`;
+  <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>`;
 write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
 
 write('404.html', page({title:'Page not found', path:'/404.html', description:'This page has wandered off.', noindex:true,
-  body:headline('This page wandered off.', 'You can head home or find something to read.', '404') + '<p class="inline-links"><a href="/">Home</a><a href="/writing/">Writing archive</a></p>'}));
+  body:headline('This page wandered off.', '404') + '<p class="inline-links"><a href="/">Home</a><a href="/writing/">Writing archive</a></p>'}));
 
 const urls = ['/', '/writing/', '/bookshelf/', '/playground/', '/now/', '/about/', ...articles.map(article => article.path)];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(url => '<url><loc>' + domain + url + '</loc></url>').join('\n') + '\n</urlset>\n');
 write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + domain + '/sitemap.xml\n');
 write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>' +
-  '<title>Christiana Wong · Writing</title><link>' + domain + '/writing/</link><description>Essays and notes by Christiana Wong.</description><language>en</language>' +
+  '<title>Christiana Wong · Writing</title><link>' + domain + '/writing/</link><description>Occasional essays and notes.</description><language>en</language>' +
   '<atom:link href="' + domain + '/feed.xml" rel="self" type="application/rss+xml"/>' + articles.map(article =>
     '<item><title>' + escape(article.title) + '</title><link>' + domain + article.path + '</link><guid>' + domain + article.path + '</guid>' +
     '<description>' + escape(article.description) + '</description><category>' + escape(article.category) + '</category>' +
