@@ -14,7 +14,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const arrow = '<svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>';
-const nav = [['Home','/'], ['Writing','/writing/'], ['Bookshelf','/bookshelf/'], ['Playground','/playground/'], ['Now','/now/'], ['About','/about/']];
+const nav = [['Bookshelf','/bookshelf/'], ['Playground','/playground/'], ['About','/about/']];
 const articles = readdirSync('_editorial/published').filter(file => file.endsWith('.md')).map(file => {
   const input = readFileSync('_editorial/published/' + file, 'utf8');
   const match = input.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -50,9 +50,8 @@ function metadata(article) {
 
 const socialLinks = Object.entries(profile.socials).map(([label, url]) => '<a href="' + escape(url) + '">' + escape(label) + '</a>').join('');
 
-function page({title, path, description, current = path, shareImage = '/assets/share-site.jpg', shareAlt = 'Christiana Wong. We’ll get to the point eventually.', kind = 'website', body, noindex = false, script}) {
+function page({title, path, description, shareImage = '/assets/share-site.jpg', shareAlt = 'Christiana Wong. We’ll get to the point eventually.', kind = 'website', body, noindex = false, script}) {
   const name = path === '/' ? owner : title + ' · ' + owner;
-  const links = path === '/' ? nav.filter(([, href]) => ['/bookshelf/', '/playground/', '/about/'].includes(href)) : nav;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -83,9 +82,9 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 <body class="${path === '/' ? 'front-page' : kind === 'article' ? 'article-page' : 'inside-page'}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header shell">
-  <a class="masthead" href="/">christiana wong<span>.</span></a>
-  <nav aria-label="Main navigation">${links.map(([label, href]) =>
-    `<a href="${href}"${current === href ? ' aria-current="' + (current === path ? 'page' : 'location') + '"' : ''}>${label}</a>`).join('')}</nav>
+  <a class="masthead" href="/"${path === '/' ? ' aria-current="page"' : ''}>christiana wong.</a>
+  <nav aria-label="Main navigation">${nav.map(([label, href]) =>
+    `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
   <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.6 15.3A9 9 0 0 1 8.7 3.4 9 9 0 1 0 20.6 15.3Z"/></svg></button>
 </header>
 <main id="main" class="shell" tabindex="-1">${body}</main>
@@ -174,7 +173,7 @@ for (const [i, article] of articles.entries()) {
   </article>
   ${adjacent.length ? '<nav class="article-nav" aria-label="Adjacent articles">' + adjacent.map(([label,item]) => '<a href="' + item.path + '"><span class="eyebrow">' + label + '</span><strong>' + escape(item.title) + '</strong></a>').join('') + '</nav>' : ''}
   ${related.length ? '<section class="archive"><header class="section-head"><h2>Related writing</h2></header><ul class="writing-list">' + related.map(item => writingRow(item)).join('') + '</ul></section>' : ''}`;
-  write(article.path.slice(1) + 'index.html', page({...article, current:'/writing/', kind:'article', body}));
+  write(article.path.slice(1) + 'index.html', page({...article, kind:'article', body}));
 }
 
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
