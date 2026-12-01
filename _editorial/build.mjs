@@ -113,13 +113,13 @@ function feature(article) {
     ${article.cover ? '<a class="feature-image" href="' + article.path + '" tabindex="-1" aria-hidden="true">' + cover(article) + '</a>' : ''}
     <div class="feature-text"><p class="eyebrow">${escape(article.category)} <span aria-hidden="true">·</span> ${escape(article.kind)}</p>
     <h3><a href="${article.path}">${escape(article.title)}</a></h3>
-    <p>${escape(article.description)}</p><a class="text-link" href="${article.path}">Read the ${escape(article.kind.toLowerCase())} ${arrow}</a></div>
+    <a class="text-link" href="${article.path}">Read the ${escape(article.kind.toLowerCase())} ${arrow}</a></div>
   </article>`;
 }
 
 function writingRow(article, archive = false) {
   return `<li class="writing-row"${archive ? ' data-entry data-category="' + escape(article.category) + '" data-search="' + escape([article.title,article.description,article.category,article.kind,article.body.replace(/<[^>]*>/g, ' ')].join(' ')) + '"' : ''}>
-    <div><p class="eyebrow">${metadata(article)}</p><h3><a href="${article.path}">${escape(article.title)}</a></h3><p>${escape(article.description)}</p></div>
+    <div><p class="eyebrow">${metadata(article)}</p><h3><a href="${article.path}">${escape(article.title)}</a></h3></div>
     <span class="row-link" aria-hidden="true">${arrow}</span>
   </li>`;
 }
@@ -178,7 +178,7 @@ for (const [i, article] of articles.entries()) {
 }
 
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
-  body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul><p class="bookshelf-note">${escape(profile.booksIntroduction)}</p>`}));
+  body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul>`}));
 
 function lookingArtwork(reveal) {
   const credit = '<a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain';
@@ -201,7 +201,6 @@ const playground = headline('Playground') + `
     ${lookingArtwork(true)}
     <div class="play-panel">
       <p class="play-question">Where did your eye go first?</p>
-      <p>Pick a detail in your head. Then try looking at the painting through two different labels.</p>
       <div data-looking-controls hidden>
         <button type="button" data-reveal aria-controls="art-labels" aria-expanded="false">Reveal the labels</button>
         <div id="art-labels" hidden>
@@ -218,7 +217,6 @@ const playground = headline('Playground') + `
   <div class="play-gallery play-gallery--smaller">
     ${lookingArtwork(false)}
     <div class="play-panel">
-      <p>Stay with the painting for one minute. Start wherever your attention lands.</p>
       <div data-minute-controls hidden>
         <div class="play-clock" data-timer role="timer" aria-label="Time remaining">1:00</div>
         <p class="play-question" data-prompt aria-live="polite"></p>
@@ -230,7 +228,6 @@ const playground = headline('Playground') + `
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>
-  <p class="play-intro">Take something you’re putting off and turn it into a step you could do right now.</p>
   <form class="play-task" data-small-task hidden>
     <div><label for="big-task">What are you putting off?</label><input id="big-task" name="task" placeholder="Work on my taxes" maxlength="160" required></div>
     <div><label for="small-step">What’s the first thing you could physically do?</label><input id="small-step" name="step" placeholder="Find one W-2" maxlength="160" required></div>
@@ -260,7 +257,7 @@ write('now/index.html', page({title:'Now', path:'/now/', description:'A short up
 
 const biography = headline('A bit about me') +
   `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
-    <p>I worked as a data engineer at Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. I’ve lived in New York and San Francisco.</p>
+    <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. And I’ve lived in New York and San Francisco.</p>
   </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
   <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>`;
 write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
