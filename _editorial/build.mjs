@@ -113,13 +113,13 @@ function feature(article) {
     ${article.cover ? '<a class="feature-image" href="' + article.path + '" tabindex="-1" aria-hidden="true">' + cover(article) + '</a>' : ''}
     <div class="feature-text"><p class="eyebrow">${escape(article.category)} <span aria-hidden="true">·</span> ${escape(article.kind)}</p>
     <h3><a href="${article.path}">${escape(article.title)}</a></h3>
-    <p>${escape(article.description)}</p><a class="text-link" href="${article.path}">Read the ${escape(article.kind.toLowerCase())} ${arrow}</a></div>
+    <a class="text-link" href="${article.path}">Read the ${escape(article.kind.toLowerCase())} ${arrow}</a></div>
   </article>`;
 }
 
 function writingRow(article, archive = false) {
   return `<li class="writing-row"${archive ? ' data-entry data-category="' + escape(article.category) + '" data-search="' + escape([article.title,article.description,article.category,article.kind,article.body.replace(/<[^>]*>/g, ' ')].join(' ')) + '"' : ''}>
-    <div><p class="eyebrow">${metadata(article)}</p><h3><a href="${article.path}">${escape(article.title)}</a></h3><p>${escape(article.description)}</p></div>
+    <div><p class="eyebrow">${metadata(article)}</p><h3><a href="${article.path}">${escape(article.title)}</a></h3></div>
     <span class="row-link" aria-hidden="true">${arrow}</span>
   </li>`;
 }
@@ -178,7 +178,7 @@ for (const [i, article] of articles.entries()) {
 }
 
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
-  body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul><p class="bookshelf-note">${escape(profile.booksIntroduction)}</p>`}));
+  body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul>`}));
 
 function lookingArtwork(reveal) {
   const credit = '<a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain';
