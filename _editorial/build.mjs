@@ -53,6 +53,7 @@ const socialLinks = Object.entries(profile.socials).map(([label, url]) => '<a hr
 function page({title, path, description, current = path, image, kind = 'website', body, noindex = false, script}) {
   const name = path === '/' ? owner : title + ' · ' + owner;
   const preview = image || '/assets/portrait.webp';
+  const links = path === '/' ? nav.filter(([, href]) => ['/bookshelf/', '/playground/', '/about/'].includes(href)) : nav;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -70,7 +71,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Christiana Wong · Writing" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+${path === '/' ? '<link rel="preload" href="/assets/fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script>
 try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch {}
@@ -81,7 +82,7 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header shell">
   <a class="masthead" href="/">christiana wong<span>.</span></a>
-  <nav aria-label="Main navigation">${nav.map(([label, href]) =>
+  <nav aria-label="Main navigation">${links.map(([label, href]) =>
     `<a href="${href}"${current === href ? ' aria-current="' + (current === path ? 'page' : 'location') + '"' : ''}>${label}</a>`).join('')}</nav>
   <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.6 15.3A9 9 0 0 1 8.7 3.4 9 9 0 1 0 20.6 15.3Z"/></svg></button>
 </header>
@@ -147,9 +148,7 @@ function bookItem(book) {
 
 const home = `<div class="front-spread">
   <header class="home-hero"><h1 aria-label="We’ll get to the point eventually."><span>We’ll get to</span> <span>the point</span> <span class="headline-ending">eventually<a class="headline-period" href="/writing/" aria-label="Go to Writing"></a></span></h1></header>
-  <aside class="hero-context" aria-label="About Christy">
-    <p class="lede">Hi, I’m Christy. I’m a perfectionist about a surprisingly narrow range of things.</p>
-  </aside>
+  <a class="home-reading" href="/writing/a-sunrise-hike/">Read an essay</a>
 </div>`;
 write('index.html', page({title:owner, path:'/', description:'The personal site of Christiana Wong, with writing, a bookshelf, and creative experiments.', body:home}));
 
