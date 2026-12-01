@@ -50,9 +50,8 @@ function metadata(article) {
 
 const socialLinks = Object.entries(profile.socials).map(([label, url]) => '<a href="' + escape(url) + '">' + escape(label) + '</a>').join('');
 
-function page({title, path, description, current = path, image, kind = 'website', body, noindex = false, script}) {
+function page({title, path, description, current = path, shareImage = '/assets/share-site.jpg', shareAlt = 'Christiana Wong. We’ll get to the point eventually.', kind = 'website', body, noindex = false, script}) {
   const name = path === '/' ? owner : title + ' · ' + owner;
-  const preview = image || '/assets/portrait.webp';
   const links = path === '/' ? nav.filter(([, href]) => ['/bookshelf/', '/playground/', '/about/'].includes(href)) : nav;
   return `<!doctype html>
 <html lang="en">
@@ -65,7 +64,10 @@ function page({title, path, description, current = path, image, kind = 'website'
 <meta property="og:title" content="${escape(name)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${domain + path}">
-<meta property="og:image" content="${escape(domain + preview)}">
+<meta property="og:image" content="${escape(domain + shareImage)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(shareAlt)}">
 <meta property="og:type" content="${kind}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -155,8 +157,8 @@ write('index.html', page({title:owner, path:'/', description:'The personal site 
 const archive = headline('Occasional writing', 'Essays and notes by Christiana Wong.') +
   (featured ? `<section><header class="section-head"><h2>Featured</h2></header>${feature(featured)}</section>` : '') +
   `<section class="archive" aria-labelledby="archive-heading"><header class="section-head"><h2 id="archive-heading">Archive</h2></header>
-  <div class="archive-index"><div class="filters" hidden><label>Search writing<input type="search" id="writing-query" placeholder="Search by title or text"></label>
-  <label>Category<select id="writing-category"><option value="">All categories</option>${categories.map(category => '<option>' + escape(category) + '</option>').join('')}</select></label></div>
+  <div class="archive-index"><form class="filters" role="search" aria-label="Filter writing" hidden><label>Search writing<input type="search" id="writing-query" placeholder="Search by title or text"></label>
+  <label>Category<select id="writing-category"><option value="">All categories</option>${categories.map(category => '<option>' + escape(category) + '</option>').join('')}</select></label></form>
   <div class="archive-results"><p class="archive-count" aria-live="polite"></p><p class="archive-empty" hidden>No pieces match your search.</p>
   <ul class="writing-list">${articles.map(article => writingRow(article, true)).join('')}</ul></div></div></section>`;
 write('writing/index.html', page({title:'Writing', path:'/writing/', description:'Browse the essays and notes of Christiana Wong.', body:archive}));
@@ -172,7 +174,7 @@ for (const [i, article] of articles.entries()) {
   </article>
   ${adjacent.length ? '<nav class="article-nav" aria-label="Adjacent articles">' + adjacent.map(([label,item]) => '<a href="' + item.path + '"><span class="eyebrow">' + label + '</span><strong>' + escape(item.title) + '</strong></a>').join('') + '</nav>' : ''}
   ${related.length ? '<section class="archive"><header class="section-head"><h2>Related writing</h2></header><ul class="writing-list">' + related.map(item => writingRow(item)).join('') + '</ul></section>' : ''}`;
-  write(article.path.slice(1) + 'index.html', page({...article, current:'/writing/', image:article.cover, kind:'article', body}));
+  write(article.path.slice(1) + 'index.html', page({...article, current:'/writing/', kind:'article', body}));
 }
 
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',

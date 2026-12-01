@@ -6,6 +6,8 @@ kind: Essay
 description: A hike in the dark, a red-sand horizon, and an unexpected discovery at the summit.
 cover: /assets/sunrise.webp
 coverAlt: The desert at sunrise, seen from a high ridge
+shareImage: /assets/share-sunrise.jpg
+shareAlt: The sun rising over a red desert ridge
 ---
 
 It was my idea to do this sunrise hike.

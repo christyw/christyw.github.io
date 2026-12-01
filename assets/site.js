@@ -77,6 +77,10 @@ if (filters) {
   }
   filters.hidden = false;
   filters.addEventListener('input', filterWriting);
+  filters.addEventListener('submit', event => {
+    event.preventDefault();
+    filterWriting();
+  });
   filterWriting();
 }
 
