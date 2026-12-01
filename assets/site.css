@@ -58,7 +58,6 @@ ul { padding: 0; }
 .site-header a:hover, .site-header nav a[aria-current] { color: var(--ink); text-decoration: underline; }
 .theme { position: relative; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-color: transparent; }
 .theme::after { content: ""; position: absolute; inset: -2px; }
-.lede { color: var(--soft); font: clamp(1rem, 1.7vw, 1.12rem)/1.55 var(--sans); max-width: 37em; }
 .eyebrow {
   color: var(--accent); font: .76rem/1.6 var(--mono); letter-spacing: .075em; text-transform: uppercase;
 }
@@ -122,7 +121,7 @@ ul { padding: 0; }
 .about-note p { margin: .8rem 0; }
 .page-intro { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 4.5vw, 4rem); }
 .page-intro .eyebrow { margin-bottom: .6rem; }
-.page-intro .lede { margin-top: .85rem; }
+.page-intro + .archive { margin-top: 0; }
 .archive { margin: clamp(3.2rem, 7vw, 6rem) 0; }
 .filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; max-width: 660px; }
 .filters input, .filters select { display: block; width: 100%; margin-top: .38rem; }
@@ -148,7 +147,7 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
 .reading-progress span { display: block; background: var(--accent); width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; }
 .article-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--stone); }
 .article-nav strong { display: block; font: 650 clamp(1rem, 2vw, 1.6rem)/1.2 var(--sans); }
-.books-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: start; gap: clamp(.85rem, 2.65vw, 2.1rem); margin-bottom: 4rem; }
+.books-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: start; gap: clamp(.85rem, 2.65vw, 2.1rem); }
 .book-cover { display: block; position: relative; aspect-ratio: 2 / 3; background: #4d5941; color: #fff6de; overflow: hidden; border-bottom: 4px solid var(--stone); }
 .book-cover.rust { background: #85473b; }
 .book-cover.blue { background: #435962; }
@@ -206,24 +205,17 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
   .bio-grid figure { max-width: 400px; grid-row: 1; }
 }
 
-/* Interior pages use a headline and a side note, like an exhibition catalogue. */
-.inside-page .page-intro {
-  position: relative; display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-  gap: .75rem 3rem; align-items: end; padding-block: clamp(2.8rem,7vw,6.4rem) clamp(2rem,5vw,4.5rem);
-}
-.inside-page .page-intro .eyebrow { grid-column: 1 / -1; margin: 0; }
-.inside-page .page-intro .lede { border-left: 1px solid var(--stone); padding-left: 1.25rem; margin: 0; }
 .archive-index { display: grid; grid-template-columns: minmax(13rem, .62fr) minmax(0, 1.38fr); gap: clamp(1.5rem, 5vw, 5rem); }
 .archive-index .filters { display: flex; flex-direction: column; }
 .archive-results .archive-count { margin-top: 0; }
 .article-page .essay-title, .article-page .essay-photo { max-width: none; }
 .article-page .essay-photo img { aspect-ratio: 2.25; object-position: 50% 45%; }
 .essay-reading { border-top: 1px solid var(--stone); padding-top: 1.35rem; }
-.books-grid { background: var(--panel); border-block: 1px solid var(--heading); padding: clamp(1rem, 3vw, 2.5rem); }
+.books-grid { background: var(--panel); border-block: 1px solid var(--heading); padding: clamp(1rem, 3vw, 2.5rem); margin-bottom: 1.4rem; }
+.bookshelf-note { max-width: 62ch; color: var(--soft); }
 .book-cover { border-bottom: 0; }
 @media (max-width: 700px) {
-  .inside-page .page-intro, .archive-index { grid-template-columns: 1fr; }
-  .inside-page .page-intro .lede { margin-top: .4rem; padding-left: .75rem; }
+  .archive-index { grid-template-columns: 1fr; }
   .archive-index .filters { display: grid; }
   .article-page .essay-photo img { aspect-ratio: 1.52; }
 }

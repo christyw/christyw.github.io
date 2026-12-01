@@ -97,8 +97,8 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 `;
 }
 
-function headline(title, description, label) {
-  return `<header class="page-intro">${label ? '<p class="eyebrow">' + escape(label) + '</p>' : ''}<h1>${escape(title)}</h1>${description ? '<p class="lede">' + escape(description) + '</p>' : ''}</header>`;
+function headline(title, label) {
+  return `<header class="page-intro">${label ? '<p class="eyebrow">' + escape(label) + '</p>' : ''}<h1>${escape(title)}</h1></header>`;
 }
 
 function cover(article, extra = '') {
@@ -178,7 +178,7 @@ for (const [i, article] of articles.entries()) {
 }
 
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
-  body:headline('Books I’ve kept', profile.booksIntroduction, 'Bookshelf') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul>`}));
+  body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul><p class="bookshelf-note">${escape(profile.booksIntroduction)}</p>`}));
 
 function lookingArtwork(reveal) {
   const credit = '<a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain';
@@ -188,7 +188,7 @@ function lookingArtwork(reveal) {
   </figure>`;
 }
 
-const playground = headline('Playground', 'A few things to try when you have a minute.') + `
+const playground = headline('Playground') + `
 <nav class="play-index" aria-label="Playground experiments">
   <a href="#look">Look Before the Label</a>
   <a href="#minute">One Minute With a Painting</a>
@@ -252,13 +252,13 @@ const playground = headline('Playground', 'A few things to try when you have a m
 <noscript><p>Enable JavaScript for the interactive controls.</p></noscript>`;
 write('playground/index.html', page({title:'Playground', path:'/playground/', description:'Four small experiments in art, attention, and getting started.', body:playground, script:'/assets/playground.js'}));
 
-const nowBody = headline('Now', 'What I’m up to these days.') +
+const nowBody = headline('Now') +
   `<p class="eyebrow now-date">Last updated <time datetime="${escape(now.updated)}">${calendar(now.updated)}</time></p>
   <dl class="now-list">${Object.entries(now.sections).map(([key,value]) =>
     '<div><dt>' + escape(key) + '</dt><dd>' + (value ? escape(value) : 'To be updated.') + '</dd></div>').join('')}</dl>`;
 write('now/index.html', page({title:'Now', path:'/now/', description:'A short update from Christiana Wong.', body:nowBody}));
 
-const biography = headline('A bit about me', '', 'About') +
+const biography = headline('A bit about me') +
   `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>I worked as a data engineer at Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. I’ve lived in New York and San Francisco.</p>
   </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
@@ -266,7 +266,7 @@ const biography = headline('A bit about me', '', 'About') +
 write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
 
 write('404.html', page({title:'Page not found', path:'/404.html', description:'This page has wandered off.', noindex:true,
-  body:headline('This page wandered off.', 'You can head home or find something to read.', '404') + '<p class="inline-links"><a href="/">Home</a><a href="/writing/">Writing archive</a></p>'}));
+  body:headline('This page wandered off.', '404') + '<p class="inline-links"><a href="/">Home</a><a href="/writing/">Writing archive</a></p>'}));
 
 const urls = ['/', '/writing/', '/bookshelf/', '/playground/', '/now/', '/about/', ...articles.map(article => article.path)];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
