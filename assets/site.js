@@ -23,6 +23,40 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('cw-theme', mode); } catch {}
 });
 
+const writingPoint = document.querySelector('.headline-period');
+if (writingPoint && typeof Element.prototype.animate === 'function') {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let zoom;
+  writingPoint.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || motion.matches) return;
+    event.preventDefault();
+    if (zoom) return;
+
+    const {left, top, width, height} = writingPoint.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    zoom = document.createElement('div');
+    zoom.className = 'point-zoom';
+    zoom.setAttribute('aria-hidden', 'true');
+    Object.assign(zoom.style, {left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px'});
+    document.body.append(zoom);
+    const animation = zoom.animate([
+      {transform: 'scale(1)'},
+      {transform: 'scale(' + Math.max(1, (reach * 2 + 4) / width) + ')'}
+    ], {duration: 520, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards'});
+    animation.finished.then(
+      () => location.assign(writingPoint.href),
+      () => { if (zoom?.isConnected) location.assign(writingPoint.href); }
+    );
+  });
+  window.addEventListener('pageshow', () => {
+    zoom?.remove();
+    zoom = undefined;
+  });
+}
+
 const filters = document.querySelector('.filters');
 if (filters) {
   const search = document.querySelector('#writing-query');
