@@ -24,7 +24,6 @@
 try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch {}
 </script>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/about-art.js" defer></script>
 </head>
 <body class="inside-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,116 +32,9 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
   <nav aria-label="Main navigation"><a href="/writing/">Writing</a><a href="/bookshelf/">Bookshelf</a><a href="/playground/">Playground</a></nav>
   <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.6 15.3A9 9 0 0 1 8.7 3.4 9 9 0 1 0 20.6 15.3Z"/></svg></button>
 </header>
-<main id="main" class="shell" tabindex="-1"><header class="page-intro"><h1>A bit about me</h1></header><div class="bio-grid"><div class="prose"><p>People often assume I'm from California — something about my monotonous voice and demeanor. But I grew up in <strong>Detroit</strong>, the poster child of post-industrial decline. I like being from such an underrated place. The food scene is amazing, and the history and auto museums are unmatched.</p><p>I was a bookish kid and went to an arts high school, where I discovered a liking for modern and contemporary art. I gave tours of Saarinen House, and I would love to return at some point. Later I went to college at <strong>Yale</strong>, studying Applied Math and Computer Science. I took courses ranging from algorithms to art theory, organic chemistry to food writing.</p><p>Did all this lead to an illustrious career as a mathematician or food blogger? Not quite.</p>
+<main id="main" class="shell" tabindex="-1"><header class="page-intro"><h1>A bit about me</h1></header><div class="prose" id="interests"><p>People often assume I'm from California — something about my monotonous voice and demeanor. But I grew up in <strong>Detroit</strong>, the poster child of post-industrial decline. I like being from such an underrated place. The food scene is amazing, and the history and auto museums are unmatched.</p><p>I was a bookish kid and went to an arts high school, where I discovered a liking for modern and contemporary art. I gave tours of Saarinen House, and I would love to return at some point. Later I went to college at <strong>Yale</strong>, studying Applied Math and Computer Science. I took courses ranging from algorithms to art theory, organic chemistry to food writing.</p><p>Did all this lead to an illustrious career as a mathematician or food blogger? Not quite.</p>
     <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. And I’ve lived in New York and San Francisco.</p>
-  </div><section class="about-art" id="interests" aria-labelledby="about-art-title">
-    <h2 id="about-art-title">Art</h2>
-    <section class="art-gallery" aria-labelledby="nara-title" data-art-gallery>
-    <div class="art-gallery-header">
-      <h3 id="nara-title">Yoshitomo Nara</h3>
-      <div class="art-controls" hidden>
-        <button type="button" data-art-prev aria-label="Previous work by Yoshitomo Nara" aria-controls="nara-works"><span aria-hidden="true">←</span></button>
-        <p class="art-position" data-art-position role="status"></p>
-        <button type="button" data-art-next aria-label="Next work by Yoshitomo Nara" aria-controls="nara-works"><span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-    <ul class="art-track" id="nara-works" aria-label="Works by Yoshitomo Nara">
-      <li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF2924/">
-        <cite>Night Walker</cite>
-        <span>2001 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF1793/">
-        <cite>In Blue</cite>
-        <span>1997 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF2926/">
-        <cite>The Little Judge</cite>
-        <span>2001 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF3783/">
-        <cite>In the Darkest Night</cite>
-        <span>2004 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4030/">
-        <cite>Twins II</cite>
-        <span>2005 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4218/">
-        <cite>After the Acid Rain</cite>
-        <span>2006 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4219/">
-        <cite>Eve of Destruction</cite>
-        <span>2006 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4226/">
-        <cite>After the Deluge</cite>
-        <span>2006 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF5466/">
-        <cite>Atomkraft Baby</cite>
-        <span>2011 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF5877/">
-        <cite>No Means No</cite>
-        <span>2014 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li>
-    </ul>
-  </section><section class="art-gallery" aria-labelledby="magritte-title" data-art-gallery>
-    <div class="art-gallery-header">
-      <h3 id="magritte-title">René Magritte</h3>
-      <div class="art-controls" hidden>
-        <button type="button" data-art-prev aria-label="Previous work by René Magritte" aria-controls="magritte-works"><span aria-hidden="true">←</span></button>
-        <p class="art-position" data-art-position role="status"></p>
-        <button type="button" data-art-next aria-label="Next work by René Magritte" aria-controls="magritte-works"><span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-    <ul class="art-track" id="magritte-works" aria-label="Works by René Magritte">
-      <li><a class="art-card" href="https://www.moma.org/collection/works/78938">
-        <cite>The False Mirror</cite>
-        <span>1929 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79933">
-        <cite>The Lovers</cite>
-        <span>1928 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79267">
-        <cite>The Menaced Assassin</cite>
-        <span>1927 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/80137">
-        <cite>The Palace of Curtains, III</cite>
-        <span>1928–29 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79990">
-        <cite>The Portrait</cite>
-        <span>1935 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.nga.gov/artworks/70170-la-condition-humaine">
-        <cite>The Human Condition</cite>
-        <span>1933 · National Gallery of Art</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/78456">
-        <cite>The Empire of Light, II</cite>
-        <span>1950 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.sfmoma.org/artwork/98.562/">
-        <cite>Personal Values</cite>
-        <span>1952 · SFMOMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/80065">
-        <cite>Memory of a Voyage</cite>
-        <span>1955 · MoMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://collections.lacma.org/object/31931">
-        <cite>The Treachery of Images</cite>
-        <span>1929 · LACMA</span>
-        <span class="art-view">View artwork <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li>
-    </ul>
-  </section>
-  </section></div></main>
+  </div></main>
 <footer class="site-footer shell" id="contact">
   <nav aria-label="Contact and feeds" id="contact-note"><a href="mailto:msgchristy@gmail.com">Email</a><a href="https://github.com/christy-wong">GitHub</a><a href="https://www.linkedin.com/in/christianawong/">LinkedIn</a><a href="https://www.instagram.com/christy.wng/">Instagram</a><a href="https://x.com/christywong0">X</a><a href="/feed.xml">RSS</a></nav>
 </footer>

@@ -52,13 +52,66 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
       <div data-looking-controls hidden>
         <button type="button" data-reveal aria-controls="art-labels" aria-expanded="false">Reveal the labels</button>
         <div id="art-labels" hidden>
-          <details><summary>Read it like music</summary><p>Follow a black line as if it were a phrase in a piece of music. Notice where it speeds up, where another line interrupts, and where the color gives it room.</p></details>
-          <details><summary>Read it as a scene</summary><p>Look for what might be a building, a crowd, or a cannon. Once you think you’ve found one, does the rest of the painting start to look different?</p></details>
+          <details><summary>Look at the composition</summary><p>Follow the strongest line or shape. Notice where it takes your eye, and what you almost miss along the way.</p></details>
+          <details><summary>Imagine what happened before</summary><p>Pick a detail that could be a clue. Imagine what happened just before this moment. Does the rest of the painting start to look different?</p></details>
           <p class="play-aside">Look again. Does your eye still land in the same place?</p>
         </div>
       </div>
     </div>
   </div>
+  <details class="play-art-choice"><summary>Try this with Yoshitomo Nara</summary><section class="art-gallery" aria-labelledby="nara-title" data-art-gallery>
+    <div class="art-gallery-header">
+      <h3 id="nara-title">Yoshitomo Nara</h3>
+      <div class="art-controls" hidden>
+        <button type="button" data-art-prev aria-label="Previous work by Yoshitomo Nara" aria-controls="nara-works"><span aria-hidden="true">←</span></button>
+        <p class="art-position" data-art-position role="status"></p>
+        <button type="button" data-art-next aria-label="Next work by Yoshitomo Nara" aria-controls="nara-works"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <ul class="art-track" id="nara-works" aria-label="Works by Yoshitomo Nara">
+      <li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF2924/" target="_blank" rel="noopener">
+        <cite>Night Walker</cite>
+        <span>2001 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF1793/" target="_blank" rel="noopener">
+        <cite>In Blue</cite>
+        <span>1997 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF2926/" target="_blank" rel="noopener">
+        <cite>The Little Judge</cite>
+        <span>2001 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF3783/" target="_blank" rel="noopener">
+        <cite>In the Darkest Night</cite>
+        <span>2004 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4030/" target="_blank" rel="noopener">
+        <cite>Twins II</cite>
+        <span>2005 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4218/" target="_blank" rel="noopener">
+        <cite>After the Acid Rain</cite>
+        <span>2006 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4219/" target="_blank" rel="noopener">
+        <cite>Eve of Destruction</cite>
+        <span>2006 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4226/" target="_blank" rel="noopener">
+        <cite>After the Deluge</cite>
+        <span>2006 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF5466/" target="_blank" rel="noopener">
+        <cite>Atomkraft Baby</cite>
+        <span>2011 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF5877/" target="_blank" rel="noopener">
+        <cite>No Means No</cite>
+        <span>2014 · Yoshitomo Nara Foundation</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li>
+    </ul>
+  </section></details>
 </section>
 <section class="play-station" id="minute" aria-labelledby="minute-title">
   <header class="section-head"><h2 id="minute-title">One Minute With a Painting</h2></header>
@@ -76,6 +129,59 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
       <noscript><p>Find a color, follow an edge, then look at a part you’ve passed over.</p></noscript>
     </div>
   </div>
+  <details class="play-art-choice"><summary>Try this with René Magritte</summary><section class="art-gallery" aria-labelledby="magritte-title" data-art-gallery>
+    <div class="art-gallery-header">
+      <h3 id="magritte-title">René Magritte</h3>
+      <div class="art-controls" hidden>
+        <button type="button" data-art-prev aria-label="Previous work by René Magritte" aria-controls="magritte-works"><span aria-hidden="true">←</span></button>
+        <p class="art-position" data-art-position role="status"></p>
+        <button type="button" data-art-next aria-label="Next work by René Magritte" aria-controls="magritte-works"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <ul class="art-track" id="magritte-works" aria-label="Works by René Magritte">
+      <li><a class="art-card" href="https://www.moma.org/collection/works/78938" target="_blank" rel="noopener">
+        <cite>The False Mirror</cite>
+        <span>1929 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79933" target="_blank" rel="noopener">
+        <cite>The Lovers</cite>
+        <span>1928 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79267" target="_blank" rel="noopener">
+        <cite>The Menaced Assassin</cite>
+        <span>1927 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/80137" target="_blank" rel="noopener">
+        <cite>The Palace of Curtains, III</cite>
+        <span>1928–29 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79990" target="_blank" rel="noopener">
+        <cite>The Portrait</cite>
+        <span>1935 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.nga.gov/artworks/70170-la-condition-humaine" target="_blank" rel="noopener">
+        <cite>The Human Condition</cite>
+        <span>1933 · National Gallery of Art</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/78456" target="_blank" rel="noopener">
+        <cite>The Empire of Light, II</cite>
+        <span>1950 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.sfmoma.org/artwork/98.562/" target="_blank" rel="noopener">
+        <cite>Personal Values</cite>
+        <span>1952 · SFMOMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/80065" target="_blank" rel="noopener">
+        <cite>Memory of a Voyage</cite>
+        <span>1955 · MoMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li><li><a class="art-card" href="https://collections.lacma.org/object/31931" target="_blank" rel="noopener">
+        <cite>The Treachery of Images</cite>
+        <span>1929 · LACMA</span>
+        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+      </a></li>
+    </ul>
+  </section></details>
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>

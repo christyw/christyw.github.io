@@ -188,6 +188,28 @@ function lookingArtwork(reveal) {
   </figure>`;
 }
 
+function artGallery({id, artist, works}) {
+  return `<section class="art-gallery" aria-labelledby="${id}-title" data-art-gallery>
+    <div class="art-gallery-header">
+      <h3 id="${id}-title">${escape(artist)}</h3>
+      <div class="art-controls" hidden>
+        <button type="button" data-art-prev aria-label="Previous work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">←</span></button>
+        <p class="art-position" data-art-position role="status"></p>
+        <button type="button" data-art-next aria-label="Next work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <ul class="art-track" id="${id}-works" aria-label="Works by ${escape(artist)}">
+      ${works.map(work => `<li><a class="art-card" href="${escape(work.url)}" target="_blank" rel="noopener">
+        <cite>${escape(work.title)}</cite>
+        <span>${escape(work.year)} · ${escape(work.source)}</span>
+        <span class="art-view">View artwork in a new tab ${arrow}</span>
+      </a></li>`).join('')}
+    </ul>
+  </section>`;
+}
+
+const [naraWorks, magritteWorks] = data('playground-art');
+
 const playground = headline('Playground') + `
 <nav class="play-index" aria-label="Playground experiments">
   <a href="#look">Look Before the Label</a>
@@ -204,13 +226,14 @@ const playground = headline('Playground') + `
       <div data-looking-controls hidden>
         <button type="button" data-reveal aria-controls="art-labels" aria-expanded="false">Reveal the labels</button>
         <div id="art-labels" hidden>
-          <details><summary>Read it like music</summary><p>Follow a black line as if it were a phrase in a piece of music. Notice where it speeds up, where another line interrupts, and where the color gives it room.</p></details>
-          <details><summary>Read it as a scene</summary><p>Look for what might be a building, a crowd, or a cannon. Once you think you’ve found one, does the rest of the painting start to look different?</p></details>
+          <details><summary>Look at the composition</summary><p>Follow the strongest line or shape. Notice where it takes your eye, and what you almost miss along the way.</p></details>
+          <details><summary>Imagine what happened before</summary><p>Pick a detail that could be a clue. Imagine what happened just before this moment. Does the rest of the painting start to look different?</p></details>
           <p class="play-aside">Look again. Does your eye still land in the same place?</p>
         </div>
       </div>
     </div>
   </div>
+  <details class="play-art-choice"><summary>Try this with Yoshitomo Nara</summary>${artGallery(naraWorks)}</details>
 </section>
 <section class="play-station" id="minute" aria-labelledby="minute-title">
   <header class="section-head"><h2 id="minute-title">One Minute With a Painting</h2></header>
@@ -225,6 +248,7 @@ const playground = headline('Playground') + `
       <noscript><p>Find a color, follow an edge, then look at a part you’ve passed over.</p></noscript>
     </div>
   </div>
+  <details class="play-art-choice"><summary>Try this with René Magritte</summary>${artGallery(magritteWorks)}</details>
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>
@@ -255,34 +279,11 @@ const nowBody = headline('Now') +
     '<div><dt>' + escape(key) + '</dt><dd>' + (value ? escape(value) : 'To be updated.') + '</dd></div>').join('')}</dl>`;
 write('now/index.html', page({title:'Now', path:'/now/', description:'A short update from Christiana Wong.', body:nowBody}));
 
-function artGallery({id, artist, works}) {
-  return `<section class="art-gallery" aria-labelledby="${id}-title" data-art-gallery>
-    <div class="art-gallery-header">
-      <h3 id="${id}-title">${escape(artist)}</h3>
-      <div class="art-controls" hidden>
-        <button type="button" data-art-prev aria-label="Previous work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">←</span></button>
-        <p class="art-position" data-art-position role="status"></p>
-        <button type="button" data-art-next aria-label="Next work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-    <ul class="art-track" id="${id}-works" aria-label="Works by ${escape(artist)}">
-      ${works.map(work => `<li><a class="art-card" href="${escape(work.url)}">
-        <cite>${escape(work.title)}</cite>
-        <span>${escape(work.year)} · ${escape(work.source)}</span>
-        <span class="art-view">View artwork ${arrow}</span>
-      </a></li>`).join('')}
-    </ul>
-  </section>`;
-}
-
 const biography = headline('A bit about me') +
-  `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
+  `<div class="prose" id="interests">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. And I’ve lived in New York and San Francisco.</p>
-  </div><section class="about-art" id="interests" aria-labelledby="about-art-title">
-    <h2 id="about-art-title">Art</h2>
-    ${data('about-art').map(artGallery).join('')}
-  </section></div>`;
-write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography, script:'/assets/about-art.js'}));
+  </div>`;
+write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
 
 write('404.html', page({title:'Page not found', path:'/404.html', description:'This page has wandered off.', noindex:true,
   body:headline('This page wandered off.', '404') + '<p class="inline-links"><a href="/">Home</a><a href="/writing/">Writing archive</a></p>'}));
