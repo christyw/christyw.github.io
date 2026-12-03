@@ -1,0 +1,134 @@
+[
+  {
+    "id": "nara",
+    "artist": "Yoshitomo Nara",
+    "works": [
+      {
+        "title": "Night Walker",
+        "year": "2001",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF2924/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "In Blue",
+        "year": "1997",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF1793/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "The Little Judge",
+        "year": "2001",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF2926/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "In the Darkest Night",
+        "year": "2004",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF3783/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "Twins II",
+        "year": "2005",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4030/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "After the Acid Rain",
+        "year": "2006",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4218/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "Eve of Destruction",
+        "year": "2006",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4219/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "After the Deluge",
+        "year": "2006",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4226/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "Atomkraft Baby",
+        "year": "2011",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF5466/",
+        "source": "Yoshitomo Nara Foundation"
+      },
+      {
+        "title": "No Means No",
+        "year": "2014",
+        "url": "https://www.yoshitomonara.org/en/catalogue/YNF5877/",
+        "source": "Yoshitomo Nara Foundation"
+      }
+    ]
+  },
+  {
+    "id": "magritte",
+    "artist": "René Magritte",
+    "works": [
+      {
+        "title": "The False Mirror",
+        "year": "1929",
+        "url": "https://www.moma.org/collection/works/78938",
+        "source": "MoMA"
+      },
+      {
+        "title": "The Lovers",
+        "year": "1928",
+        "url": "https://www.moma.org/collection/works/79933",
+        "source": "MoMA"
+      },
+      {
+        "title": "The Menaced Assassin",
+        "year": "1927",
+        "url": "https://www.moma.org/collection/works/79267",
+        "source": "MoMA"
+      },
+      {
+        "title": "The Palace of Curtains, III",
+        "year": "1928–29",
+        "url": "https://www.moma.org/collection/works/80137",
+        "source": "MoMA"
+      },
+      {
+        "title": "The Portrait",
+        "year": "1935",
+        "url": "https://www.moma.org/collection/works/79990",
+        "source": "MoMA"
+      },
+      {
+        "title": "Time Transfixed",
+        "year": "1938",
+        "url": "https://archive.artic.edu/modernwing/34181",
+        "source": "Art Institute of Chicago"
+      },
+      {
+        "title": "The Empire of Light, II",
+        "year": "1950",
+        "url": "https://www.moma.org/collection/works/78456",
+        "source": "MoMA"
+      },
+      {
+        "title": "Personal Values",
+        "year": "1952",
+        "url": "https://www.sfmoma.org/artwork/98.562/",
+        "source": "SFMOMA"
+      },
+      {
+        "title": "Memory of a Voyage",
+        "year": "1955",
+        "url": "https://www.moma.org/collection/works/80065",
+        "source": "MoMA"
+      },
+      {
+        "title": "The Treachery of Images",
+        "year": "1929",
+        "url": "https://collections.lacma.org/object/31931",
+        "source": "LACMA"
+      }
+    ]
+  }
+]

@@ -255,12 +255,34 @@ const nowBody = headline('Now') +
     '<div><dt>' + escape(key) + '</dt><dd>' + (value ? escape(value) : 'To be updated.') + '</dd></div>').join('')}</dl>`;
 write('now/index.html', page({title:'Now', path:'/now/', description:'A short update from Christiana Wong.', body:nowBody}));
 
+function artGallery({id, artist, works}) {
+  return `<section class="art-gallery" aria-labelledby="${id}-title" data-art-gallery>
+    <div class="art-gallery-header">
+      <h3 id="${id}-title">${escape(artist)}</h3>
+      <div class="art-controls" hidden>
+        <button type="button" data-art-prev aria-label="Previous work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">←</span></button>
+        <p class="art-position" data-art-position role="status"></p>
+        <button type="button" data-art-next aria-label="Next work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <ul class="art-track" id="${id}-works" aria-label="Works by ${escape(artist)}">
+      ${works.map(work => `<li><a class="art-card" href="${escape(work.url)}">
+        <cite>${escape(work.title)}</cite>
+        <span>${escape(work.year)} · ${escape(work.source)}</span>
+        <span class="art-view">View artwork ${arrow}</span>
+      </a></li>`).join('')}
+    </ul>
+  </section>`;
+}
+
 const biography = headline('A bit about me') +
   `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. And I’ve lived in New York and San Francisco.</p>
-  </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
-  <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>`;
-write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
+  </div><section class="about-art" id="interests" aria-labelledby="about-art-title">
+    <h2 id="about-art-title">Art</h2>
+    ${data('about-art').map(artGallery).join('')}
+  </section></div>`;
+write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography, script:'/assets/about-art.js'}));
 
 write('404.html', page({title:'Page not found', path:'/404.html', description:'This page has wandered off.', noindex:true,
   body:headline('This page wandered off.', '404') + '<p class="inline-links"><a href="/">Home</a><a href="/writing/">Writing archive</a></p>'}));
