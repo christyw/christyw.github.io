@@ -180,15 +180,39 @@ for (const [i, article] of articles.entries()) {
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
   body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul>`}));
 
-function lookingArtwork(reveal) {
-  const credit = '<a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain';
-  return `<figure class="play-artwork">
-    <img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" ${reveal ? '' : 'loading="lazy"'} alt="An abstract painting with bright washes of color, sweeping black lines, and small angular shapes.">
-    <figcaption${reveal ? ' data-art-credit hidden' : ''}>${credit}</figcaption>
-  </figure>`;
+const galleryWorks = data('playground-art');
+
+function artworkImage(work, lazy = false) {
+  return `<img src="${escape(work.image)}" width="${work.width}" height="${work.height}" alt="${escape(work.alt)}"${lazy ? ' loading="lazy"' : ''}>`;
 }
 
+function artworkCredit(work) {
+  const year = work.year ? ', ' + escape(work.year) : '';
+  const credit = escape(work.rights);
+  return `<a href="${escape(work.source)}">${escape(work.artist)}, <cite>${escape(work.title)}</cite>${year}</a> · ${work.license ? `<a href="${escape(work.license)}">${credit}</a>` : credit}`;
+}
+
+function lookingArtwork(id, initial, hideCredit = false) {
+  const count = galleryWorks.length;
+  return `<div class="art-carousel" data-art-carousel data-initial="${initial}">
+    <figure class="play-artwork" id="${id}-artwork">
+      <div class="art-stage">${artworkImage(galleryWorks[initial], !hideCredit)}</div>
+      <figcaption${hideCredit ? ' hidden' : ''}>${artworkCredit(galleryWorks[initial])}</figcaption>
+    </figure>
+    <div class="art-picker" data-art-picker role="group" aria-label="Browse artworks" hidden>
+      <button class="art-arrow" type="button" data-art-prev aria-label="Previous artwork" aria-controls="${id}-artwork">←</button>
+      <span data-art-status role="status">${initial + 1} / ${count}</span>
+      <button class="art-arrow" type="button" data-art-next aria-label="Next artwork" aria-controls="${id}-artwork">→</button>
+      <button type="button" class="art-roll" data-art-roll aria-controls="${id}-artwork"><span class="die-mark" aria-hidden="true"></span> Roll the dice</button>
+    </div>
+  </div>`;
+}
+
+const firstLook = galleryWorks.findIndex(work => work.id === 'miss-moonlight');
+const slowLook = galleryWorks.findIndex(work => work.id === 'the-encounter');
+
 const playground = headline('Playground') + `
+${galleryWorks.map(work => `<template data-art-details>${artworkImage(work)}<figcaption>${artworkCredit(work)}</figcaption></template>`).join('')}
 <nav class="play-index" aria-label="Playground experiments">
   <a href="#look">Look Before the Label</a>
   <a href="#minute">One Minute With a Painting</a>
@@ -198,14 +222,14 @@ const playground = headline('Playground') + `
 <section class="play-station" id="look" aria-labelledby="look-title">
   <header class="section-head"><h2 id="look-title">Look Before the Label</h2></header>
   <div class="play-gallery">
-    ${lookingArtwork(true)}
+    ${lookingArtwork('look', firstLook, true)}
     <div class="play-panel">
       <p class="play-question">Where did your eye go first?</p>
       <div data-looking-controls hidden>
         <button type="button" data-reveal aria-controls="art-labels" aria-expanded="false">Reveal the labels</button>
         <div id="art-labels" hidden>
-          <details><summary>Read it like music</summary><p>Follow a black line as if it were a phrase in a piece of music. Notice where it speeds up, where another line interrupts, and where the color gives it room.</p></details>
-          <details><summary>Read it as a scene</summary><p>Look for what might be a building, a crowd, or a cannon. Once you think you’ve found one, does the rest of the painting start to look different?</p></details>
+          <details><summary>Look at the composition</summary><p>Follow the strongest line or shape. Notice where it takes your eye, and what you almost miss along the way.</p></details>
+          <details><summary>Imagine what happened before</summary><p>Pick a detail that could be a clue. Imagine what happened just before this moment. Does the rest of the painting start to look different?</p></details>
           <p class="play-aside">Look again. Does your eye still land in the same place?</p>
         </div>
       </div>
@@ -215,7 +239,7 @@ const playground = headline('Playground') + `
 <section class="play-station" id="minute" aria-labelledby="minute-title">
   <header class="section-head"><h2 id="minute-title">One Minute With a Painting</h2></header>
   <div class="play-gallery play-gallery--smaller">
-    ${lookingArtwork(false)}
+    ${lookingArtwork('minute', slowLook)}
     <div class="play-panel">
       <div data-minute-controls hidden>
         <div class="play-clock" data-timer role="timer" aria-label="Time remaining">1:00</div>
@@ -256,10 +280,9 @@ const nowBody = headline('Now') +
 write('now/index.html', page({title:'Now', path:'/now/', description:'A short update from Christiana Wong.', body:nowBody}));
 
 const biography = headline('A bit about me') +
-  `<div class="bio-grid"><div class="prose">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
+  `<div class="prose" id="interests">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
     <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. And I’ve lived in New York and San Francisco.</p>
-  </div><figure><img src="/assets/portrait.webp" alt="Christiana Wong" width="800" height="800"></figure></div>
-  <section class="about-note" id="interests"><h2>What lights me up</h2><p>Museums, modern art, reading, running, tennis, soccer, snowboarding, dance, guitar, baking, and travel.</p></section>`;
+  </div>`;
 write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
 
 write('404.html', page({title:'Page not found', path:'/404.html', description:'This page has wandered off.', noindex:true,

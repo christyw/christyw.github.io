@@ -117,7 +117,6 @@ ul { padding: 0; }
 .feature-text { align-self: center; padding: clamp(1.35rem, 4vw, 4.15rem); }
 .feature-text h3 { margin-top: .6rem; }
 .books-grid, .writing-list { list-style: none; margin: 0; }
-.about-note p { margin: .8rem 0; }
 .page-intro { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 4.5vw, 4rem); }
 .page-intro .eyebrow { margin-bottom: .6rem; }
 .page-intro + .archive { margin-top: 0; }
@@ -173,10 +172,6 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
 .now-list > div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2.6fr; align-items: baseline; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--stone); }
 .now-list dt { color: var(--heading); font: 650 clamp(1.05rem, 2vw, 1.5rem)/1.2 var(--sans); }
 .now-list dd { margin: 0; font: 1rem/1.5 var(--sans); }
-.bio-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.2rem, 6vw, 6rem); align-items: start; margin-bottom: 3.5rem; }
-.bio-grid .prose { margin-inline: 0; }
-.bio-grid img { width: 100%; }
-.about-note { border-top: 1px solid var(--stone); margin-bottom: 3rem; padding-top: 1.2rem; }
 .inline-links { display: flex; gap: .5rem 1.35rem; flex-wrap: wrap; }
 .site-footer {
   border-top: 1px solid var(--rule); padding: 1.4rem 0 2rem; margin-top: 2rem;
@@ -198,9 +193,8 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
   .front-spread { grid-template-columns: 1fr; row-gap: 1.6rem; }
   .home-reading { justify-self: start; }
   .home-hero h1 { font-size: clamp(2.35rem, 13.6vw, 5.5rem); }
-  .feature, .bio-grid { grid-template-columns: 1fr; }
+  .feature { grid-template-columns: minmax(0, 1fr); }
   .feature-image img { aspect-ratio: 1.5; }
-  .bio-grid figure { max-width: 400px; grid-row: 1; }
 }
 
 .archive-index { display: grid; grid-template-columns: minmax(13rem, .62fr) minmax(0, 1.38fr); gap: clamp(1.5rem, 5vw, 5rem); }
@@ -248,3 +242,79 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
   .play-gallery, .play-gallery--smaller { grid-template-columns: 1fr; }
   .play-gallery--smaller .play-artwork { max-width: 26rem; }
 }
+
+.art-stage {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--panel);
+  touch-action: pan-y pinch-zoom;
+}
+.art-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.art-picker {
+  display: grid;
+  grid-template-columns: 44px auto 44px minmax(0, 1fr);
+  align-items: center;
+  margin-top: .45rem;
+  border-bottom: 1px solid var(--stone);
+}
+.art-picker[hidden] { display: none; }
+.art-picker button,
+.play-panel button,
+.play-task button,
+.play-advice button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+}
+.art-picker button:hover,
+.play-panel button:hover:not(:disabled),
+.play-task button:hover,
+.play-advice button:hover { color: var(--accent); }
+.art-picker .art-arrow { width: 44px; padding: 0; font-size: 1.35rem; }
+.art-picker [role="status"] {
+  text-align: center;
+  min-width: 7ch;
+  color: var(--soft);
+  font: .76rem var(--mono);
+}
+.art-picker .art-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  justify-self: end;
+  padding-inline: .35rem .15rem;
+  font-size: .8rem;
+  font-weight: 550;
+}
+.die-mark {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-12deg);
+}
+.die-mark::after {
+  content: "";
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -3px -3px, 3px -3px, -3px 3px, 3px 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .die-mark { transition: transform .2s ease; }
+  .art-roll:is(:hover, :focus-visible) .die-mark { transform: rotate(12deg); }
+}
+.play-panel button,
+.play-task button,
+.play-advice button {
+  padding-inline: .2rem;
+  text-decoration: underline;
+  text-decoration-color: var(--stone);
+  text-underline-offset: .3em;
+}
+.play-station button:focus-visible { outline-offset: 2px; }
+.art-carousel { min-width: 0; }
+.play-gallery--smaller .art-carousel { max-width: 26rem; }
