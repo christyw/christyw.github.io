@@ -3,19 +3,19 @@
   --reading: "Source Serif 4", Georgia, serif;
   --sans: Inter, system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --paper: #343e69;
-  --ink: #f5f1e8;
+  --paper: #002d37;
+  --ink: #fef0dd;
   --heading: var(--ink);
-  --accent: #eac47d;
-  --stone: #a0aac8;
-  --panel: #414d79;
-  --soft: #dedce5;
-  --rule: rgb(245 241 232 / .62);
+  --accent: #f7a724;
+  --stone: #8ea9ae;
+  --panel: #0d3c45;
+  --soft: #e4d8c6;
+  --rule: rgb(254 240 221 / .62);
 }
 :root[data-theme="dark"] {
-  --paper: #232943;
-  --stone: #929fbe;
-  --panel: #303956;
+  --paper: #00242c;
+  --stone: #879fa4;
+  --panel: #07323a;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
