@@ -253,15 +253,68 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
 .art-picker {
   display: grid;
   grid-template-columns: 44px auto 44px minmax(0, 1fr);
-  gap: .45rem;
   align-items: center;
-  margin-top: .75rem;
+  margin-top: .45rem;
+  border-bottom: 1px solid var(--stone);
 }
 .art-picker[hidden] { display: none; }
-.art-picker button { min-height: 44px; }
-.art-picker .art-arrow { width: 44px; padding: 0; font-size: 1.2rem; }
-.art-picker [role="status"] { text-align: center; min-width: 7ch; color: var(--soft); font: .77rem var(--mono); }
-.art-picker .art-roll { justify-self: end; padding-inline: .55rem; font-size: .85rem; }
-.art-roll span { font-size: 1.1rem; line-height: 1; }
+.art-picker button,
+.play-panel button,
+.play-task button,
+.play-advice button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+}
+.art-picker button:hover,
+.play-panel button:hover:not(:disabled),
+.play-task button:hover,
+.play-advice button:hover { color: var(--accent); }
+.art-picker .art-arrow { width: 44px; padding: 0; font-size: 1.35rem; }
+.art-picker [role="status"] {
+  text-align: center;
+  min-width: 7ch;
+  color: var(--soft);
+  font: .76rem var(--mono);
+}
+.art-picker .art-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  justify-self: end;
+  padding-inline: .35rem .15rem;
+  font-size: .8rem;
+  font-weight: 550;
+}
+.die-mark {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-12deg);
+}
+.die-mark::after {
+  content: "";
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -3px -3px, 3px -3px, -3px 3px, 3px 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .die-mark { transition: transform .2s ease; }
+  .art-roll:is(:hover, :focus-visible) .die-mark { transform: rotate(12deg); }
+}
+.play-panel button,
+.play-task button,
+.play-advice button {
+  padding-inline: .2rem;
+  text-decoration: underline;
+  text-decoration-color: var(--stone);
+  text-underline-offset: .3em;
+}
+.play-station button:focus-visible { outline-offset: 2px; }
 .art-carousel { min-width: 0; }
 .play-gallery--smaller .art-carousel { max-width: 26rem; }

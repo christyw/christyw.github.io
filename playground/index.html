@@ -53,7 +53,7 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
       <button class="art-arrow" type="button" data-art-prev aria-label="Previous artwork" aria-controls="look-artwork">←</button>
       <span data-art-status role="status">1 / 16</span>
       <button class="art-arrow" type="button" data-art-next aria-label="Next artwork" aria-controls="look-artwork">→</button>
-      <button type="button" class="art-roll" data-art-roll aria-controls="look-artwork"><span aria-hidden="true">⚄</span> Roll the dice</button>
+      <button type="button" class="art-roll" data-art-roll aria-controls="look-artwork"><span class="die-mark" aria-hidden="true"></span> Roll the dice</button>
     </div>
   </div>
     <div class="play-panel">
@@ -81,7 +81,7 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
       <button class="art-arrow" type="button" data-art-prev aria-label="Previous artwork" aria-controls="minute-artwork">←</button>
       <span data-art-status role="status">3 / 16</span>
       <button class="art-arrow" type="button" data-art-next aria-label="Next artwork" aria-controls="minute-artwork">→</button>
-      <button type="button" class="art-roll" data-art-roll aria-controls="minute-artwork"><span aria-hidden="true">⚄</span> Roll the dice</button>
+      <button type="button" class="art-roll" data-art-roll aria-controls="minute-artwork"><span class="die-mark" aria-hidden="true"></span> Roll the dice</button>
     </div>
   </div>
     <div class="play-panel">

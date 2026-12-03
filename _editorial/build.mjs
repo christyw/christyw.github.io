@@ -203,7 +203,7 @@ function lookingArtwork(id, initial, hideCredit = false) {
       <button class="art-arrow" type="button" data-art-prev aria-label="Previous artwork" aria-controls="${id}-artwork">←</button>
       <span data-art-status role="status">${initial + 1} / ${count}</span>
       <button class="art-arrow" type="button" data-art-next aria-label="Next artwork" aria-controls="${id}-artwork">→</button>
-      <button type="button" class="art-roll" data-art-roll aria-controls="${id}-artwork"><span aria-hidden="true">⚄</span> Roll the dice</button>
+      <button type="button" class="art-roll" data-art-roll aria-controls="${id}-artwork"><span class="die-mark" aria-hidden="true"></span> Roll the dice</button>
     </div>
   </div>`;
 }
