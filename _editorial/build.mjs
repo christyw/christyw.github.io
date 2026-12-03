@@ -180,35 +180,50 @@ for (const [i, article] of articles.entries()) {
 write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', description:'A few favorite books from Christiana Wong’s bookshelf.',
   body:headline('Books I’ve kept') + `<ul class="books-grid">${books.map(book => bookItem(book)).join('')}</ul>`}));
 
-function lookingArtwork(reveal) {
-  const credit = '<a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain';
-  return `<figure class="play-artwork">
-    <img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" ${reveal ? '' : 'loading="lazy"'} alt="An abstract painting with bright washes of color, sweeping black lines, and small angular shapes.">
-    <figcaption${reveal ? ' data-art-credit hidden' : ''}>${credit}</figcaption>
+const galleryWorks = data('playground-art');
+
+function artworkImage(work, lazy = false, alt = work.alt) {
+  return `<img src="${escape(work.image)}" width="${work.width}" height="${work.height}" alt="${escape(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+}
+
+function artworkCredit(work) {
+  const year = work.year ? ', ' + escape(work.year) : '';
+  const credit = escape(work.rights);
+  return `<a href="${escape(work.source)}">${escape(work.artist)}, <cite>${escape(work.title)}</cite>${year}</a> · ${work.license ? `<a href="${escape(work.license)}">${credit}</a>` : credit}`;
+}
+
+function lookingArtwork(id, initial, hideCredit = false) {
+  return `<figure class="play-artwork" id="${id}-artwork" tabindex="-1">
+    ${artworkImage(galleryWorks[initial], !hideCredit)}
+    <figcaption${hideCredit ? ' hidden' : ''}>${artworkCredit(galleryWorks[initial])}</figcaption>
   </figure>`;
 }
 
-function artGallery({id, artist, works}) {
-  return `<section class="art-gallery" aria-labelledby="${id}-title" data-art-gallery>
-    <div class="art-gallery-header">
-      <h3 id="${id}-title">${escape(artist)}</h3>
-      <div class="art-controls" hidden>
-        <button type="button" data-art-prev aria-label="Previous work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">←</span></button>
-        <p class="art-position" data-art-position role="status"></p>
-        <button type="button" data-art-next aria-label="Next work by ${escape(artist)}" aria-controls="${id}-works"><span aria-hidden="true">→</span></button>
-      </div>
+function artGallery(id, initial) {
+  return `<div class="art-picker" data-art-picker data-initial="${initial}" hidden>
+    <div class="art-picker-actions">
+      <button type="button" data-art-roll aria-controls="${id}-artwork">Roll the dice</button>
+      <p data-art-status role="status"></p>
     </div>
-    <ul class="art-track" id="${id}-works" aria-label="Works by ${escape(artist)}">
-      ${works.map(work => `<li><a class="art-card" href="${escape(work.url)}" target="_blank" rel="noopener">
-        <cite>${escape(work.title)}</cite>
-        <span>${escape(work.year)} · ${escape(work.source)}</span>
-        <span class="art-view">View artwork in a new tab ${arrow}</span>
-      </a></li>`).join('')}
-    </ul>
-  </section>`;
+    <details class="play-art-choice">
+      <summary>Choose from the gallery</summary>
+      <ul class="art-grid">
+        ${galleryWorks.map((work, index) => `<li>
+          <button class="art-card" type="button" aria-pressed="${index === initial}" aria-controls="${id}-artwork" data-art-index="${index}">
+            ${artworkImage(work, true, '')}
+            <strong>${escape(work.title)}</strong>
+            <span>${escape(work.artist)}</span>
+          </button>
+          <template data-art-details>${artworkImage(work)}<figcaption>${artworkCredit(work)}</figcaption></template>
+        </li>`).join('')}
+      </ul>
+      <p class="art-gallery-credit">Nara exhibition photos by <a href="https://minatoku.blog/entries/1284">Minato-ku Blog</a>, at Mori Art Museum · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+    </details>
+  </div>`;
 }
 
-const [naraWorks, magritteWorks] = data('playground-art');
+const firstLook = galleryWorks.findIndex(work => work.id === 'miss-moonlight');
+const slowLook = galleryWorks.findIndex(work => work.id === 'the-encounter');
 
 const playground = headline('Playground') + `
 <nav class="play-index" aria-label="Playground experiments">
@@ -220,7 +235,7 @@ const playground = headline('Playground') + `
 <section class="play-station" id="look" aria-labelledby="look-title">
   <header class="section-head"><h2 id="look-title">Look Before the Label</h2></header>
   <div class="play-gallery">
-    ${lookingArtwork(true)}
+    ${lookingArtwork('look', firstLook, true)}
     <div class="play-panel">
       <p class="play-question">Where did your eye go first?</p>
       <div data-looking-controls hidden>
@@ -233,12 +248,12 @@ const playground = headline('Playground') + `
       </div>
     </div>
   </div>
-  <details class="play-art-choice"><summary>Try this with Yoshitomo Nara</summary>${artGallery(naraWorks)}</details>
+  ${artGallery('look', firstLook)}
 </section>
 <section class="play-station" id="minute" aria-labelledby="minute-title">
   <header class="section-head"><h2 id="minute-title">One Minute With a Painting</h2></header>
   <div class="play-gallery play-gallery--smaller">
-    ${lookingArtwork(false)}
+    ${lookingArtwork('minute', slowLook)}
     <div class="play-panel">
       <div data-minute-controls hidden>
         <div class="play-clock" data-timer role="timer" aria-label="Time remaining">1:00</div>
@@ -248,7 +263,7 @@ const playground = headline('Playground') + `
       <noscript><p>Find a color, follow an edge, then look at a part you’ve passed over.</p></noscript>
     </div>
   </div>
-  <details class="play-art-choice"><summary>Try this with René Magritte</summary>${artGallery(magritteWorks)}</details>
+  ${artGallery('minute', slowLook)}
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>

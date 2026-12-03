@@ -43,9 +43,9 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
 <section class="play-station" id="look" aria-labelledby="look-title">
   <header class="section-head"><h2 id="look-title">Look Before the Label</h2></header>
   <div class="play-gallery">
-    <figure class="play-artwork">
-    <img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059"  alt="An abstract painting with bright washes of color, sweeping black lines, and small angular shapes.">
-    <figcaption data-art-credit hidden><a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain</figcaption>
+    <figure class="play-artwork" id="look-artwork" tabindex="-1">
+    <img src="/assets/gallery/miss-moonlight.jpg" width="1024" height="768" alt="A framed painting of a girl with large eyes, photographed in the gallery.">
+    <figcaption hidden><a href="https://minatoku.blog/entries/1284">Yoshitomo Nara, <cite>Miss Moonlight</cite>, 2020</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0</a></figcaption>
   </figure>
     <div class="play-panel">
       <p class="play-question">Where did your eye go first?</p>
@@ -59,66 +59,138 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
       </div>
     </div>
   </div>
-  <details class="play-art-choice"><summary>Try this with Yoshitomo Nara</summary><section class="art-gallery" aria-labelledby="nara-title" data-art-gallery>
-    <div class="art-gallery-header">
-      <h3 id="nara-title">Yoshitomo Nara</h3>
-      <div class="art-controls" hidden>
-        <button type="button" data-art-prev aria-label="Previous work by Yoshitomo Nara" aria-controls="nara-works"><span aria-hidden="true">←</span></button>
-        <p class="art-position" data-art-position role="status"></p>
-        <button type="button" data-art-next aria-label="Next work by Yoshitomo Nara" aria-controls="nara-works"><span aria-hidden="true">→</span></button>
-      </div>
+  <div class="art-picker" data-art-picker data-initial="0" hidden>
+    <div class="art-picker-actions">
+      <button type="button" data-art-roll aria-controls="look-artwork">Roll the dice</button>
+      <p data-art-status role="status"></p>
     </div>
-    <ul class="art-track" id="nara-works" aria-label="Works by Yoshitomo Nara">
-      <li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF2924/" target="_blank" rel="noopener">
-        <cite>Night Walker</cite>
-        <span>2001 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF1793/" target="_blank" rel="noopener">
-        <cite>In Blue</cite>
-        <span>1997 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF2926/" target="_blank" rel="noopener">
-        <cite>The Little Judge</cite>
-        <span>2001 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF3783/" target="_blank" rel="noopener">
-        <cite>In the Darkest Night</cite>
-        <span>2004 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4030/" target="_blank" rel="noopener">
-        <cite>Twins II</cite>
-        <span>2005 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4218/" target="_blank" rel="noopener">
-        <cite>After the Acid Rain</cite>
-        <span>2006 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4219/" target="_blank" rel="noopener">
-        <cite>Eve of Destruction</cite>
-        <span>2006 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF4226/" target="_blank" rel="noopener">
-        <cite>After the Deluge</cite>
-        <span>2006 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF5466/" target="_blank" rel="noopener">
-        <cite>Atomkraft Baby</cite>
-        <span>2011 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.yoshitomonara.org/en/catalogue/YNF5877/" target="_blank" rel="noopener">
-        <cite>No Means No</cite>
-        <span>2014 · Yoshitomo Nara Foundation</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li>
-    </ul>
-  </section></details>
+    <details class="play-art-choice">
+      <summary>Choose from the gallery</summary>
+      <ul class="art-grid">
+        <li>
+          <button class="art-card" type="button" aria-pressed="true" aria-controls="look-artwork" data-art-index="0">
+            <img src="/assets/gallery/miss-moonlight.jpg" width="1024" height="768" alt="" loading="lazy">
+            <strong>Miss Moonlight</strong>
+            <span>Yoshitomo Nara</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/miss-moonlight.jpg" width="1024" height="768" alt="A framed painting of a girl with large eyes, photographed in the gallery."><figcaption><a href="https://minatoku.blog/entries/1284">Yoshitomo Nara, <cite>Miss Moonlight</cite>, 2020</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0</a></figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="1">
+            <img src="/assets/gallery/voyage-of-the-moon.jpg" width="2560" height="1920" alt="" loading="lazy">
+            <strong>Voyage of the Moon</strong>
+            <span>Yoshitomo Nara</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/voyage-of-the-moon.jpg" width="2560" height="1920" alt="A gallery photograph of a small house-like installation."><figcaption><a href="https://minatoku.blog/entries/1284">Yoshitomo Nara, <cite>Voyage of the Moon</cite>, 2006</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0</a></figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="2">
+            <img src="/assets/gallery/the-encounter.jpg" width="750" height="1080" alt="" loading="lazy">
+            <strong>The Encounter</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-encounter.jpg" width="750" height="1080" alt="Two rows of pale, rounded figures stand behind a partly open curtain."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-encounter">René Magritte, <cite>The Encounter</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="3">
+            <img src="/assets/gallery/the-signs-of-evening.jpg" width="1040" height="1200" alt="" loading="lazy">
+            <strong>The Signs of Evening</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-signs-of-evening.jpg" width="1040" height="1200" alt="A framed picture sits on a striped surface between steep, dark mountains."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-signs-of-evening">René Magritte, <cite>The Signs of Evening</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="4">
+            <img src="/assets/gallery/the-man-of-the-sea.jpg" width="897" height="1200" alt="" loading="lazy">
+            <strong>The Man of the Sea</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-man-of-the-sea.jpg" width="897" height="1200" alt="A figure in a dark coat extends one arm beside a pedestal under a cloudy sky."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-man-of-the-sea">René Magritte, <cite>The Man of the Sea</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="5">
+            <img src="/assets/gallery/the-dawn-of-cayenne.jpg" width="875" height="1200" alt="" loading="lazy">
+            <strong>The Dawn of Cayenne</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-dawn-of-cayenne.jpg" width="875" height="1200" alt="A branching plant and geometric objects are arranged against bands of gray and blue."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-dawn-of-cayenne">René Magritte, <cite>The Dawn of Cayenne</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="6">
+            <img src="/assets/gallery/the-meaning-of-night.jpg" width="889" height="1200" alt="" loading="lazy">
+            <strong>The Meaning of Night</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-meaning-of-night.jpg" width="889" height="1200" alt="Two dark figures in hats stand in a nighttime landscape."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-meaning-of-night">René Magritte, <cite>The Meaning of Night</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="7">
+            <img src="/assets/gallery/the-oasis.jpg" width="1040" height="1200" alt="" loading="lazy">
+            <strong>The Oasis</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-oasis.jpg" width="1040" height="1200" alt="A cluster of trees grows from a table in an empty landscape."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-oasis">René Magritte, <cite>The Oasis</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="8">
+            <img src="/assets/gallery/the-roof-of-the-world.jpg" width="1200" height="1031" alt="" loading="lazy">
+            <strong>The Roof of the World</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-roof-of-the-world.jpg" width="1200" height="1031" alt="A pale table stands in a rocky pink landscape beneath jagged black mountains."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-roof-of-the-world">René Magritte, <cite>The Roof of the World</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="9">
+            <img src="/assets/gallery/the-village-of-the-mind.jpg" width="795" height="1200" alt="" loading="lazy">
+            <strong>The Village of the Mind</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-village-of-the-mind.jpg" width="795" height="1200" alt="A pale curtain hangs in a narrow street between buildings."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-village-of-the-mind">René Magritte, <cite>The Village of the Mind</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="10">
+            <img src="/assets/gallery/sharaku.jpg" width="802" height="1200" alt="" loading="lazy">
+            <strong>Kabuki Actor Ōtani Oniji III as Yakko Edobei</strong>
+            <span>Tōshūsai Sharaku</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/sharaku.jpg" width="802" height="1200" alt="An actor glances sideways with both hands extended."><figcaption><a href="https://www.metmuseum.org/art/collection/search/37358">Tōshūsai Sharaku, <cite>Kabuki Actor Ōtani Oniji III as Yakko Edobei</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="11">
+            <img src="/assets/gallery/cat-demon.jpg" width="1200" height="876" alt="" loading="lazy">
+            <strong>Scene from a Ghost Story: The Okazaki Cat Demon</strong>
+            <span>Utagawa Kuniyoshi</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/cat-demon.jpg" width="1200" height="876" alt="A colorful two-panel woodblock print of a ghost story."><figcaption><a href="https://www.metmuseum.org/art/collection/search/45282">Utagawa Kuniyoshi, <cite>Scene from a Ghost Story: The Okazaki Cat Demon</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="12">
+            <img src="/assets/gallery/redon.jpg" width="754" height="1200" alt="" loading="lazy">
+            <strong>He fixed his eyes on me with an expression that was so strange</strong>
+            <span>Odilon Redon</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/redon.jpg" width="754" height="1200" alt="A creature with a humanlike face and four legs leaps across the page."><figcaption><a href="https://www.metmuseum.org/art/collection/search/369621">Odilon Redon, <cite>He fixed his eyes on me with an expression that was so strange</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="13">
+            <img src="/assets/gallery/repast-of-the-lion.jpg" width="1200" height="845" alt="" loading="lazy">
+            <strong>The Repast of the Lion</strong>
+            <span>Henri Rousseau</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/repast-of-the-lion.jpg" width="1200" height="845" alt="A lion among dense layers of tropical leaves."><figcaption><a href="https://www.metmuseum.org/art/collection/search/438822">Henri Rousseau, <cite>The Repast of the Lion</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="14">
+            <img src="/assets/gallery/sleep-of-reason.jpg" width="857" height="1200" alt="" loading="lazy">
+            <strong>The Sleep of Reason Produces Monsters</strong>
+            <span>Francisco de Goya</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/sleep-of-reason.jpg" width="857" height="1200" alt="A figure slumps over a desk as winged creatures gather behind."><figcaption><a href="https://www.metmuseum.org/art/collection/search/334453">Francisco de Goya, <cite>The Sleep of Reason Produces Monsters</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="look-artwork" data-art-index="15">
+            <img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" alt="" loading="lazy">
+            <strong>Improvisation No. 30 (Cannons)</strong>
+            <span>Vasily Kandinsky</span>
+          </button>
+          <template data-art-details><img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" alt="Bright washes of color, sweeping black lines, and small angular shapes."><figcaption><a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago · Public domain</figcaption></template>
+        </li>
+      </ul>
+      <p class="art-gallery-credit">Nara exhibition photos by <a href="https://minatoku.blog/entries/1284">Minato-ku Blog</a>, at Mori Art Museum · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+    </details>
+  </div>
 </section>
 <section class="play-station" id="minute" aria-labelledby="minute-title">
   <header class="section-head"><h2 id="minute-title">One Minute With a Painting</h2></header>
   <div class="play-gallery play-gallery--smaller">
-    <figure class="play-artwork">
-    <img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" loading="lazy" alt="An abstract painting with bright washes of color, sweeping black lines, and small angular shapes.">
-    <figcaption><a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago, public domain</figcaption>
+    <figure class="play-artwork" id="minute-artwork" tabindex="-1">
+    <img src="/assets/gallery/the-encounter.jpg" width="750" height="1080" alt="Two rows of pale, rounded figures stand behind a partly open curtain." loading="lazy">
+    <figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-encounter">René Magritte, <cite>The Encounter</cite></a> · Standard Ebooks · U.S. public domain</figcaption>
   </figure>
     <div class="play-panel">
       <div data-minute-controls hidden>
@@ -129,59 +201,131 @@ try { const theme = localStorage.getItem('cw-theme'); if (theme === 'light' || t
       <noscript><p>Find a color, follow an edge, then look at a part you’ve passed over.</p></noscript>
     </div>
   </div>
-  <details class="play-art-choice"><summary>Try this with René Magritte</summary><section class="art-gallery" aria-labelledby="magritte-title" data-art-gallery>
-    <div class="art-gallery-header">
-      <h3 id="magritte-title">René Magritte</h3>
-      <div class="art-controls" hidden>
-        <button type="button" data-art-prev aria-label="Previous work by René Magritte" aria-controls="magritte-works"><span aria-hidden="true">←</span></button>
-        <p class="art-position" data-art-position role="status"></p>
-        <button type="button" data-art-next aria-label="Next work by René Magritte" aria-controls="magritte-works"><span aria-hidden="true">→</span></button>
-      </div>
+  <div class="art-picker" data-art-picker data-initial="2" hidden>
+    <div class="art-picker-actions">
+      <button type="button" data-art-roll aria-controls="minute-artwork">Roll the dice</button>
+      <p data-art-status role="status"></p>
     </div>
-    <ul class="art-track" id="magritte-works" aria-label="Works by René Magritte">
-      <li><a class="art-card" href="https://www.moma.org/collection/works/78938" target="_blank" rel="noopener">
-        <cite>The False Mirror</cite>
-        <span>1929 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79933" target="_blank" rel="noopener">
-        <cite>The Lovers</cite>
-        <span>1928 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79267" target="_blank" rel="noopener">
-        <cite>The Menaced Assassin</cite>
-        <span>1927 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/80137" target="_blank" rel="noopener">
-        <cite>The Palace of Curtains, III</cite>
-        <span>1928–29 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/79990" target="_blank" rel="noopener">
-        <cite>The Portrait</cite>
-        <span>1935 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.nga.gov/artworks/70170-la-condition-humaine" target="_blank" rel="noopener">
-        <cite>The Human Condition</cite>
-        <span>1933 · National Gallery of Art</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/78456" target="_blank" rel="noopener">
-        <cite>The Empire of Light, II</cite>
-        <span>1950 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.sfmoma.org/artwork/98.562/" target="_blank" rel="noopener">
-        <cite>Personal Values</cite>
-        <span>1952 · SFMOMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://www.moma.org/collection/works/80065" target="_blank" rel="noopener">
-        <cite>Memory of a Voyage</cite>
-        <span>1955 · MoMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li><li><a class="art-card" href="https://collections.lacma.org/object/31931" target="_blank" rel="noopener">
-        <cite>The Treachery of Images</cite>
-        <span>1929 · LACMA</span>
-        <span class="art-view">View artwork in a new tab <svg class="link-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
-      </a></li>
-    </ul>
-  </section></details>
+    <details class="play-art-choice">
+      <summary>Choose from the gallery</summary>
+      <ul class="art-grid">
+        <li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="0">
+            <img src="/assets/gallery/miss-moonlight.jpg" width="1024" height="768" alt="" loading="lazy">
+            <strong>Miss Moonlight</strong>
+            <span>Yoshitomo Nara</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/miss-moonlight.jpg" width="1024" height="768" alt="A framed painting of a girl with large eyes, photographed in the gallery."><figcaption><a href="https://minatoku.blog/entries/1284">Yoshitomo Nara, <cite>Miss Moonlight</cite>, 2020</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0</a></figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="1">
+            <img src="/assets/gallery/voyage-of-the-moon.jpg" width="2560" height="1920" alt="" loading="lazy">
+            <strong>Voyage of the Moon</strong>
+            <span>Yoshitomo Nara</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/voyage-of-the-moon.jpg" width="2560" height="1920" alt="A gallery photograph of a small house-like installation."><figcaption><a href="https://minatoku.blog/entries/1284">Yoshitomo Nara, <cite>Voyage of the Moon</cite>, 2006</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0</a></figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="true" aria-controls="minute-artwork" data-art-index="2">
+            <img src="/assets/gallery/the-encounter.jpg" width="750" height="1080" alt="" loading="lazy">
+            <strong>The Encounter</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-encounter.jpg" width="750" height="1080" alt="Two rows of pale, rounded figures stand behind a partly open curtain."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-encounter">René Magritte, <cite>The Encounter</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="3">
+            <img src="/assets/gallery/the-signs-of-evening.jpg" width="1040" height="1200" alt="" loading="lazy">
+            <strong>The Signs of Evening</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-signs-of-evening.jpg" width="1040" height="1200" alt="A framed picture sits on a striped surface between steep, dark mountains."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-signs-of-evening">René Magritte, <cite>The Signs of Evening</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="4">
+            <img src="/assets/gallery/the-man-of-the-sea.jpg" width="897" height="1200" alt="" loading="lazy">
+            <strong>The Man of the Sea</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-man-of-the-sea.jpg" width="897" height="1200" alt="A figure in a dark coat extends one arm beside a pedestal under a cloudy sky."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-man-of-the-sea">René Magritte, <cite>The Man of the Sea</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="5">
+            <img src="/assets/gallery/the-dawn-of-cayenne.jpg" width="875" height="1200" alt="" loading="lazy">
+            <strong>The Dawn of Cayenne</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-dawn-of-cayenne.jpg" width="875" height="1200" alt="A branching plant and geometric objects are arranged against bands of gray and blue."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-dawn-of-cayenne">René Magritte, <cite>The Dawn of Cayenne</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="6">
+            <img src="/assets/gallery/the-meaning-of-night.jpg" width="889" height="1200" alt="" loading="lazy">
+            <strong>The Meaning of Night</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-meaning-of-night.jpg" width="889" height="1200" alt="Two dark figures in hats stand in a nighttime landscape."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-meaning-of-night">René Magritte, <cite>The Meaning of Night</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="7">
+            <img src="/assets/gallery/the-oasis.jpg" width="1040" height="1200" alt="" loading="lazy">
+            <strong>The Oasis</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-oasis.jpg" width="1040" height="1200" alt="A cluster of trees grows from a table in an empty landscape."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-oasis">René Magritte, <cite>The Oasis</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="8">
+            <img src="/assets/gallery/the-roof-of-the-world.jpg" width="1200" height="1031" alt="" loading="lazy">
+            <strong>The Roof of the World</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-roof-of-the-world.jpg" width="1200" height="1031" alt="A pale table stands in a rocky pink landscape beneath jagged black mountains."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-roof-of-the-world">René Magritte, <cite>The Roof of the World</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="9">
+            <img src="/assets/gallery/the-village-of-the-mind.jpg" width="795" height="1200" alt="" loading="lazy">
+            <strong>The Village of the Mind</strong>
+            <span>René Magritte</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/the-village-of-the-mind.jpg" width="795" height="1200" alt="A pale curtain hangs in a narrow street between buildings."><figcaption><a href="https://standardebooks.org/artworks/rene-magritte/the-village-of-the-mind">René Magritte, <cite>The Village of the Mind</cite></a> · Standard Ebooks · U.S. public domain</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="10">
+            <img src="/assets/gallery/sharaku.jpg" width="802" height="1200" alt="" loading="lazy">
+            <strong>Kabuki Actor Ōtani Oniji III as Yakko Edobei</strong>
+            <span>Tōshūsai Sharaku</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/sharaku.jpg" width="802" height="1200" alt="An actor glances sideways with both hands extended."><figcaption><a href="https://www.metmuseum.org/art/collection/search/37358">Tōshūsai Sharaku, <cite>Kabuki Actor Ōtani Oniji III as Yakko Edobei</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="11">
+            <img src="/assets/gallery/cat-demon.jpg" width="1200" height="876" alt="" loading="lazy">
+            <strong>Scene from a Ghost Story: The Okazaki Cat Demon</strong>
+            <span>Utagawa Kuniyoshi</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/cat-demon.jpg" width="1200" height="876" alt="A colorful two-panel woodblock print of a ghost story."><figcaption><a href="https://www.metmuseum.org/art/collection/search/45282">Utagawa Kuniyoshi, <cite>Scene from a Ghost Story: The Okazaki Cat Demon</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="12">
+            <img src="/assets/gallery/redon.jpg" width="754" height="1200" alt="" loading="lazy">
+            <strong>He fixed his eyes on me with an expression that was so strange</strong>
+            <span>Odilon Redon</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/redon.jpg" width="754" height="1200" alt="A creature with a humanlike face and four legs leaps across the page."><figcaption><a href="https://www.metmuseum.org/art/collection/search/369621">Odilon Redon, <cite>He fixed his eyes on me with an expression that was so strange</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="13">
+            <img src="/assets/gallery/repast-of-the-lion.jpg" width="1200" height="845" alt="" loading="lazy">
+            <strong>The Repast of the Lion</strong>
+            <span>Henri Rousseau</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/repast-of-the-lion.jpg" width="1200" height="845" alt="A lion among dense layers of tropical leaves."><figcaption><a href="https://www.metmuseum.org/art/collection/search/438822">Henri Rousseau, <cite>The Repast of the Lion</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="14">
+            <img src="/assets/gallery/sleep-of-reason.jpg" width="857" height="1200" alt="" loading="lazy">
+            <strong>The Sleep of Reason Produces Monsters</strong>
+            <span>Francisco de Goya</span>
+          </button>
+          <template data-art-details><img src="/assets/gallery/sleep-of-reason.jpg" width="857" height="1200" alt="A figure slumps over a desk as winged creatures gather behind."><figcaption><a href="https://www.metmuseum.org/art/collection/search/334453">Francisco de Goya, <cite>The Sleep of Reason Produces Monsters</cite></a> · The Metropolitan Museum of Art · Open Access</figcaption></template>
+        </li><li>
+          <button class="art-card" type="button" aria-pressed="false" aria-controls="minute-artwork" data-art-index="15">
+            <img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" alt="" loading="lazy">
+            <strong>Improvisation No. 30 (Cannons)</strong>
+            <span>Vasily Kandinsky</span>
+          </button>
+          <template data-art-details><img src="/assets/kandinsky-improvisation-30.webp" width="1060" height="1059" alt="Bright washes of color, sweeping black lines, and small angular shapes."><figcaption><a href="https://www.artic.edu/artworks/8991/improvisation-no-30-cannons">Vasily Kandinsky, <cite>Improvisation No. 30 (Cannons)</cite>, 1913</a> · Art Institute of Chicago · Public domain</figcaption></template>
+        </li>
+      </ul>
+      <p class="art-gallery-credit">Nara exhibition photos by <a href="https://minatoku.blog/entries/1284">Minato-ku Blog</a>, at Mori Art Museum · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+    </details>
+  </div>
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>

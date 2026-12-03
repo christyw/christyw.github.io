@@ -1,134 +1,209 @@
 [
   {
-    "id": "nara",
+    "id": "miss-moonlight",
     "artist": "Yoshitomo Nara",
-    "works": [
-      {
-        "title": "Night Walker",
-        "year": "2001",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF2924/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "In Blue",
-        "year": "1997",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF1793/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "The Little Judge",
-        "year": "2001",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF2926/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "In the Darkest Night",
-        "year": "2004",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF3783/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "Twins II",
-        "year": "2005",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4030/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "After the Acid Rain",
-        "year": "2006",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4218/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "Eve of Destruction",
-        "year": "2006",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4219/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "After the Deluge",
-        "year": "2006",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF4226/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "Atomkraft Baby",
-        "year": "2011",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF5466/",
-        "source": "Yoshitomo Nara Foundation"
-      },
-      {
-        "title": "No Means No",
-        "year": "2014",
-        "url": "https://www.yoshitomonara.org/en/catalogue/YNF5877/",
-        "source": "Yoshitomo Nara Foundation"
-      }
-    ]
+    "title": "Miss Moonlight",
+    "year": "2020",
+    "source": "https://minatoku.blog/entries/1284",
+    "image": "/assets/gallery/miss-moonlight.jpg",
+    "width": 1024,
+    "height": 768,
+    "rights": "Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0",
+    "alt": "A framed painting of a girl with large eyes, photographed in the gallery.",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
   },
   {
-    "id": "magritte",
+    "id": "voyage-of-the-moon",
+    "artist": "Yoshitomo Nara",
+    "title": "Voyage of the Moon",
+    "year": "2006",
+    "source": "https://minatoku.blog/entries/1284",
+    "image": "/assets/gallery/voyage-of-the-moon.jpg",
+    "width": 2560,
+    "height": 1920,
+    "rights": "Photo: Minato-ku Blog, Mori Art Museum STARS exhibition · CC BY-NC-ND 4.0",
+    "alt": "A gallery photograph of a small house-like installation.",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "id": "the-encounter",
     "artist": "René Magritte",
-    "works": [
-      {
-        "title": "The False Mirror",
-        "year": "1929",
-        "url": "https://www.moma.org/collection/works/78938",
-        "source": "MoMA"
-      },
-      {
-        "title": "The Lovers",
-        "year": "1928",
-        "url": "https://www.moma.org/collection/works/79933",
-        "source": "MoMA"
-      },
-      {
-        "title": "The Menaced Assassin",
-        "year": "1927",
-        "url": "https://www.moma.org/collection/works/79267",
-        "source": "MoMA"
-      },
-      {
-        "title": "The Palace of Curtains, III",
-        "year": "1928–29",
-        "url": "https://www.moma.org/collection/works/80137",
-        "source": "MoMA"
-      },
-      {
-        "title": "The Portrait",
-        "year": "1935",
-        "url": "https://www.moma.org/collection/works/79990",
-        "source": "MoMA"
-      },
-      {
-        "title": "The Human Condition",
-        "year": "1933",
-        "url": "https://www.nga.gov/artworks/70170-la-condition-humaine",
-        "source": "National Gallery of Art"
-      },
-      {
-        "title": "The Empire of Light, II",
-        "year": "1950",
-        "url": "https://www.moma.org/collection/works/78456",
-        "source": "MoMA"
-      },
-      {
-        "title": "Personal Values",
-        "year": "1952",
-        "url": "https://www.sfmoma.org/artwork/98.562/",
-        "source": "SFMOMA"
-      },
-      {
-        "title": "Memory of a Voyage",
-        "year": "1955",
-        "url": "https://www.moma.org/collection/works/80065",
-        "source": "MoMA"
-      },
-      {
-        "title": "The Treachery of Images",
-        "year": "1929",
-        "url": "https://collections.lacma.org/object/31931",
-        "source": "LACMA"
-      }
-    ]
+    "title": "The Encounter",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-encounter",
+    "image": "/assets/gallery/the-encounter.jpg",
+    "width": 750,
+    "height": 1080,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "Two rows of pale, rounded figures stand behind a partly open curtain.",
+    "license": null
+  },
+  {
+    "id": "the-signs-of-evening",
+    "artist": "René Magritte",
+    "title": "The Signs of Evening",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-signs-of-evening",
+    "image": "/assets/gallery/the-signs-of-evening.jpg",
+    "width": 1040,
+    "height": 1200,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "A framed picture sits on a striped surface between steep, dark mountains.",
+    "license": null
+  },
+  {
+    "id": "the-man-of-the-sea",
+    "artist": "René Magritte",
+    "title": "The Man of the Sea",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-man-of-the-sea",
+    "image": "/assets/gallery/the-man-of-the-sea.jpg",
+    "width": 897,
+    "height": 1200,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "A figure in a dark coat extends one arm beside a pedestal under a cloudy sky.",
+    "license": null
+  },
+  {
+    "id": "the-dawn-of-cayenne",
+    "artist": "René Magritte",
+    "title": "The Dawn of Cayenne",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-dawn-of-cayenne",
+    "image": "/assets/gallery/the-dawn-of-cayenne.jpg",
+    "width": 875,
+    "height": 1200,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "A branching plant and geometric objects are arranged against bands of gray and blue.",
+    "license": null
+  },
+  {
+    "id": "the-meaning-of-night",
+    "artist": "René Magritte",
+    "title": "The Meaning of Night",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-meaning-of-night",
+    "image": "/assets/gallery/the-meaning-of-night.jpg",
+    "width": 889,
+    "height": 1200,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "Two dark figures in hats stand in a nighttime landscape.",
+    "license": null
+  },
+  {
+    "id": "the-oasis",
+    "artist": "René Magritte",
+    "title": "The Oasis",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-oasis",
+    "image": "/assets/gallery/the-oasis.jpg",
+    "width": 1040,
+    "height": 1200,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "A cluster of trees grows from a table in an empty landscape.",
+    "license": null
+  },
+  {
+    "id": "the-roof-of-the-world",
+    "artist": "René Magritte",
+    "title": "The Roof of the World",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-roof-of-the-world",
+    "image": "/assets/gallery/the-roof-of-the-world.jpg",
+    "width": 1200,
+    "height": 1031,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "A pale table stands in a rocky pink landscape beneath jagged black mountains.",
+    "license": null
+  },
+  {
+    "id": "the-village-of-the-mind",
+    "artist": "René Magritte",
+    "title": "The Village of the Mind",
+    "year": "",
+    "source": "https://standardebooks.org/artworks/rene-magritte/the-village-of-the-mind",
+    "image": "/assets/gallery/the-village-of-the-mind.jpg",
+    "width": 795,
+    "height": 1200,
+    "rights": "Standard Ebooks · U.S. public domain",
+    "alt": "A pale curtain hangs in a narrow street between buildings.",
+    "license": null
+  },
+  {
+    "id": "sharaku",
+    "artist": "Tōshūsai Sharaku",
+    "title": "Kabuki Actor Ōtani Oniji III as Yakko Edobei",
+    "year": "",
+    "source": "https://www.metmuseum.org/art/collection/search/37358",
+    "image": "/assets/gallery/sharaku.jpg",
+    "width": 802,
+    "height": 1200,
+    "rights": "The Metropolitan Museum of Art · Open Access",
+    "alt": "An actor glances sideways with both hands extended.",
+    "license": null
+  },
+  {
+    "id": "cat-demon",
+    "artist": "Utagawa Kuniyoshi",
+    "title": "Scene from a Ghost Story: The Okazaki Cat Demon",
+    "year": "",
+    "source": "https://www.metmuseum.org/art/collection/search/45282",
+    "image": "/assets/gallery/cat-demon.jpg",
+    "width": 1200,
+    "height": 876,
+    "rights": "The Metropolitan Museum of Art · Open Access",
+    "alt": "A colorful two-panel woodblock print of a ghost story.",
+    "license": null
+  },
+  {
+    "id": "redon",
+    "artist": "Odilon Redon",
+    "title": "He fixed his eyes on me with an expression that was so strange",
+    "year": "",
+    "source": "https://www.metmuseum.org/art/collection/search/369621",
+    "image": "/assets/gallery/redon.jpg",
+    "width": 754,
+    "height": 1200,
+    "rights": "The Metropolitan Museum of Art · Open Access",
+    "alt": "A creature with a humanlike face and four legs leaps across the page.",
+    "license": null
+  },
+  {
+    "id": "repast-of-the-lion",
+    "artist": "Henri Rousseau",
+    "title": "The Repast of the Lion",
+    "year": "",
+    "source": "https://www.metmuseum.org/art/collection/search/438822",
+    "image": "/assets/gallery/repast-of-the-lion.jpg",
+    "width": 1200,
+    "height": 845,
+    "rights": "The Metropolitan Museum of Art · Open Access",
+    "alt": "A lion among dense layers of tropical leaves.",
+    "license": null
+  },
+  {
+    "id": "sleep-of-reason",
+    "artist": "Francisco de Goya",
+    "title": "The Sleep of Reason Produces Monsters",
+    "year": "",
+    "source": "https://www.metmuseum.org/art/collection/search/334453",
+    "image": "/assets/gallery/sleep-of-reason.jpg",
+    "width": 857,
+    "height": 1200,
+    "rights": "The Metropolitan Museum of Art · Open Access",
+    "alt": "A figure slumps over a desk as winged creatures gather behind.",
+    "license": null
+  },
+  {
+    "id": "kandinsky",
+    "artist": "Vasily Kandinsky",
+    "title": "Improvisation No. 30 (Cannons)",
+    "year": "1913",
+    "source": "https://www.artic.edu/artworks/8991/improvisation-no-30-cannons",
+    "image": "/assets/kandinsky-improvisation-30.webp",
+    "width": 1060,
+    "height": 1059,
+    "rights": "Art Institute of Chicago · Public domain",
+    "alt": "Bright washes of color, sweeping black lines, and small angular shapes."
   }
 ]

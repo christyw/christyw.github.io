@@ -1,15 +1,17 @@
 const looking = document.querySelector('[data-looking-controls]');
 const reveal = looking.querySelector('[data-reveal]');
 const labels = document.getElementById('art-labels');
-const credit = document.querySelector('[data-art-credit]');
+const lookArtwork = document.getElementById('look-artwork');
 looking.hidden = false;
-reveal.addEventListener('click', () => {
-  const show = labels.hidden;
+
+function showLabel(show) {
   labels.hidden = !show;
-  credit.hidden = !show;
+  lookArtwork.querySelector('figcaption').hidden = !show;
   reveal.setAttribute('aria-expanded', String(show));
   reveal.textContent = show ? 'Hide the labels' : 'Reveal the labels';
-});
+}
+
+reveal.addEventListener('click', () => showLabel(labels.hidden));
 
 const minute = document.querySelector('[data-minute-controls]');
 const clock = minute.querySelector('[data-timer]');
@@ -127,34 +129,37 @@ next.addEventListener('click', () => {
   cards[card].hidden = false;
   adviceStatus.textContent = cards[card].querySelector('.play-quote').textContent;
 });
-for (const gallery of document.querySelectorAll('[data-art-gallery]')) {
-  const track = gallery.querySelector('.art-track');
-  const works = [...track.children];
-  const controls = gallery.querySelector('.art-controls');
-  const previous = gallery.querySelector('[data-art-prev]');
-  const next = gallery.querySelector('[data-art-next]');
-  const position = gallery.querySelector('[data-art-position]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0;
+for (const picker of document.querySelectorAll('[data-art-picker]')) {
+  const choices = [...picker.querySelectorAll('[data-art-index]')];
+  const roll = picker.querySelector('[data-art-roll]');
+  const artwork = document.getElementById(roll.getAttribute('aria-controls'));
+  const status = picker.querySelector('[data-art-status]');
+  let selected = Number(picker.dataset.initial);
 
-  function updatePosition() {
-    const left = track.scrollLeft;
-    index = works.reduce((nearest, work, i) =>
-      Math.abs(work.offsetLeft - left) < Math.abs(works[nearest].offsetLeft - left) ? i : nearest, 0);
-    const text = (index + 1) + ' / ' + works.length;
-    if (position.textContent !== text) position.textContent = text;
-    previous.disabled = index === 0;
-    next.disabled = index === works.length - 1;
+  function selectArtwork(index, rolled = false) {
+    choices[selected].setAttribute('aria-pressed', 'false');
+    selected = index;
+    const choice = choices[selected];
+    choice.setAttribute('aria-pressed', 'true');
+    artwork.replaceChildren(choice.nextElementSibling.content.cloneNode(true));
+    if (artwork === lookArtwork) {
+      showLabel(false);
+      for (const note of labels.querySelectorAll('details')) note.open = false;
+    } else {
+      stopMinute();
+      remaining = duration;
+      renderMinute();
+    }
+    if (!rolled) artwork.focus();
+    artwork.scrollIntoView({block: 'nearest'});
+    status.textContent = (rolled ? 'Rolled artwork ' : 'Selected artwork ') + (selected + 1) + ' of ' + choices.length + '.';
   }
 
-  function scrollToWork(target) {
-    track.scrollTo({left: works[target].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth'});
-  }
-
-  previous.addEventListener('click', () => scrollToWork(Math.max(0, index - 1)));
-  next.addEventListener('click', () => scrollToWork(Math.min(works.length - 1, index + 1)));
-  track.addEventListener('scroll', updatePosition, {passive: true});
-  window.addEventListener('resize', updatePosition);
-  controls.hidden = false;
-  updatePosition();
+  choices.forEach((choice, index) => choice.addEventListener('click', () => selectArtwork(index)));
+  roll.disabled = choices.length < 2;
+  roll.addEventListener('click', () => {
+    const draw = Math.floor(Math.random() * (choices.length - 1));
+    selectArtwork(draw >= selected ? draw + 1 : draw, true);
+  });
+  picker.hidden = false;
 }
