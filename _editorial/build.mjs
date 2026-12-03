@@ -182,8 +182,8 @@ write('bookshelf/index.html', page({title:'Bookshelf', path:'/bookshelf/', descr
 
 const galleryWorks = data('playground-art');
 
-function artworkImage(work, lazy = false, alt = work.alt) {
-  return `<img src="${escape(work.image)}" width="${work.width}" height="${work.height}" alt="${escape(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+function artworkImage(work, lazy = false) {
+  return `<img src="${escape(work.image)}" width="${work.width}" height="${work.height}" alt="${escape(work.alt)}"${lazy ? ' loading="lazy"' : ''}>`;
 }
 
 function artworkCredit(work) {
@@ -193,32 +193,18 @@ function artworkCredit(work) {
 }
 
 function lookingArtwork(id, initial, hideCredit = false) {
-  return `<figure class="play-artwork" id="${id}-artwork" tabindex="-1">
-    ${artworkImage(galleryWorks[initial], !hideCredit)}
-    <figcaption${hideCredit ? ' hidden' : ''}>${artworkCredit(galleryWorks[initial])}</figcaption>
-  </figure>`;
-}
-
-function artGallery(id, initial) {
-  return `<div class="art-picker" data-art-picker data-initial="${initial}" hidden>
-    <div class="art-picker-actions">
-      <button type="button" data-art-roll aria-controls="${id}-artwork">Roll the dice</button>
-      <p data-art-status role="status"></p>
+  const count = galleryWorks.length;
+  return `<div class="art-carousel" data-art-carousel data-initial="${initial}">
+    <figure class="play-artwork" id="${id}-artwork">
+      <div class="art-stage">${artworkImage(galleryWorks[initial], !hideCredit)}</div>
+      <figcaption${hideCredit ? ' hidden' : ''}>${artworkCredit(galleryWorks[initial])}</figcaption>
+    </figure>
+    <div class="art-picker" data-art-picker role="group" aria-label="Browse artworks" hidden>
+      <button class="art-arrow" type="button" data-art-prev aria-label="Previous artwork" aria-controls="${id}-artwork">←</button>
+      <span data-art-status role="status">${initial + 1} / ${count}</span>
+      <button class="art-arrow" type="button" data-art-next aria-label="Next artwork" aria-controls="${id}-artwork">→</button>
+      <button type="button" class="art-roll" data-art-roll aria-controls="${id}-artwork"><span aria-hidden="true">⚄</span> Roll the dice</button>
     </div>
-    <details class="play-art-choice">
-      <summary>Choose from the gallery</summary>
-      <ul class="art-grid">
-        ${galleryWorks.map((work, index) => `<li>
-          <button class="art-card" type="button" aria-pressed="${index === initial}" aria-controls="${id}-artwork" data-art-index="${index}">
-            ${artworkImage(work, true, '')}
-            <strong>${escape(work.title)}</strong>
-            <span>${escape(work.artist)}</span>
-          </button>
-          <template data-art-details>${artworkImage(work)}<figcaption>${artworkCredit(work)}</figcaption></template>
-        </li>`).join('')}
-      </ul>
-      <p class="art-gallery-credit">Nara exhibition photos by <a href="https://minatoku.blog/entries/1284">Minato-ku Blog</a>, at Mori Art Museum · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
-    </details>
   </div>`;
 }
 
@@ -226,6 +212,7 @@ const firstLook = galleryWorks.findIndex(work => work.id === 'miss-moonlight');
 const slowLook = galleryWorks.findIndex(work => work.id === 'the-encounter');
 
 const playground = headline('Playground') + `
+${galleryWorks.map(work => `<template data-art-details>${artworkImage(work)}<figcaption>${artworkCredit(work)}</figcaption></template>`).join('')}
 <nav class="play-index" aria-label="Playground experiments">
   <a href="#look">Look Before the Label</a>
   <a href="#minute">One Minute With a Painting</a>
@@ -248,7 +235,6 @@ const playground = headline('Playground') + `
       </div>
     </div>
   </div>
-  ${artGallery('look', firstLook)}
 </section>
 <section class="play-station" id="minute" aria-labelledby="minute-title">
   <header class="section-head"><h2 id="minute-title">One Minute With a Painting</h2></header>
@@ -263,7 +249,6 @@ const playground = headline('Playground') + `
       <noscript><p>Find a color, follow an edge, then look at a part you’ve passed over.</p></noscript>
     </div>
   </div>
-  ${artGallery('minute', slowLook)}
 </section>
 <section class="play-station" id="smaller" aria-labelledby="smaller-title">
   <header class="section-head"><h2 id="smaller-title">Make It Smaller</h2></header>

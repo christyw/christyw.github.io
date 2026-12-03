@@ -129,20 +129,26 @@ next.addEventListener('click', () => {
   cards[card].hidden = false;
   adviceStatus.textContent = cards[card].querySelector('.play-quote').textContent;
 });
-for (const picker of document.querySelectorAll('[data-art-picker]')) {
-  const choices = [...picker.querySelectorAll('[data-art-index]')];
-  const roll = picker.querySelector('[data-art-roll]');
-  const artwork = document.getElementById(roll.getAttribute('aria-controls'));
-  const status = picker.querySelector('[data-art-status]');
-  let selected = Number(picker.dataset.initial);
+const artworks = [...document.querySelectorAll('[data-art-details]')];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function selectArtwork(index, rolled = false) {
-    choices[selected].setAttribute('aria-pressed', 'false');
+for (const carousel of document.querySelectorAll('[data-art-carousel]')) {
+  const picker = carousel.querySelector('[data-art-picker]');
+  const previous = picker.querySelector('[data-art-prev]');
+  const nextArtwork = picker.querySelector('[data-art-next]');
+  const roll = picker.querySelector('[data-art-roll]');
+  const figure = carousel.querySelector('figure');
+  const stage = figure.querySelector('.art-stage');
+  const status = picker.querySelector('[data-art-status]');
+  let selected = Number(carousel.dataset.initial);
+  let swipeStart;
+
+  function selectArtwork(index, direction = 0) {
     selected = index;
-    const choice = choices[selected];
-    choice.setAttribute('aria-pressed', 'true');
-    artwork.replaceChildren(choice.nextElementSibling.content.cloneNode(true));
-    if (artwork === lookArtwork) {
+    const [image, caption] = artworks[index].content.cloneNode(true).children;
+    stage.replaceChildren(image);
+    figure.querySelector('figcaption').replaceWith(caption);
+    if (figure === lookArtwork) {
       showLabel(false);
       for (const note of labels.querySelectorAll('details')) note.open = false;
     } else {
@@ -150,16 +156,43 @@ for (const picker of document.querySelectorAll('[data-art-picker]')) {
       remaining = duration;
       renderMinute();
     }
-    if (!rolled) artwork.focus();
-    artwork.scrollIntoView({block: 'nearest'});
-    status.textContent = (rolled ? 'Rolled artwork ' : 'Selected artwork ') + (selected + 1) + ' of ' + choices.length + '.';
+    status.textContent = (selected + 1) + ' / ' + artworks.length;
+    if (!reduceMotion.matches) {
+      image.animate([
+        {transform: `translateX(${direction * 14}%)`, opacity: 0},
+        {transform: 'translateX(0)', opacity: 1}
+      ], {duration: 260, easing: 'cubic-bezier(.2,.75,.25,1)'});
+    }
   }
 
-  choices.forEach((choice, index) => choice.addEventListener('click', () => selectArtwork(index)));
-  roll.disabled = choices.length < 2;
+  function step(direction) {
+    selectArtwork((selected + direction + artworks.length) % artworks.length, direction);
+  }
+
+  previous.addEventListener('click', () => step(-1));
+  nextArtwork.addEventListener('click', () => step(1));
   roll.addEventListener('click', () => {
-    const draw = Math.floor(Math.random() * (choices.length - 1));
-    selectArtwork(draw >= selected ? draw + 1 : draw, true);
+    const draw = Math.floor(Math.random() * (artworks.length - 1));
+    selectArtwork(draw >= selected ? draw + 1 : draw);
   });
-  picker.hidden = false;
+  picker.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    swipeStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointerup', event => {
+    if (swipeStart?.id !== event.pointerId) return;
+    const x = event.clientX - swipeStart.x;
+    const y = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) step(x < 0 ? 1 : -1);
+  });
+  stage.addEventListener('pointercancel', () => { swipeStart = null; });
+  picker.hidden = artworks.length < 2;
 }

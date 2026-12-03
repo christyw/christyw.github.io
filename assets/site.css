@@ -243,28 +243,25 @@ figcaption { color: var(--soft); font-size: .875rem; padding-top: .6rem; }
   .play-gallery--smaller .play-artwork { max-width: 26rem; }
 }
 
-.art-picker { margin-top: 1rem; border-top: 1px solid var(--stone); padding-top: 1rem; }
-.art-picker-actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
-.art-picker-actions button { min-height: 44px; }
-.art-picker-actions [role="status"] { color: var(--soft); font-size: .86rem; }
-.play-art-choice { margin-top: .7rem; }
-.play-art-choice > summary { cursor: pointer; font-weight: 550; padding-block: .65rem; }
-.art-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: .65rem; list-style: none; margin: .6rem 0 0; padding: 0;
+.art-stage {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--panel);
+  touch-action: pan-y pinch-zoom;
 }
-.art-card {
-  display: flex; flex-direction: column; align-items: stretch; gap: .3rem; width: 100%; height: 100%;
-  padding: .55rem; background: var(--panel); text-align: left; white-space: normal;
+.art-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.art-picker {
+  display: grid;
+  grid-template-columns: 44px auto 44px minmax(0, 1fr);
+  gap: .45rem;
+  align-items: center;
+  margin-top: .75rem;
 }
-.art-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper); }
-.art-card strong { font-size: .88rem; line-height: 1.25; }
-.art-card span { color: var(--soft); font-size: .78rem; }
-.art-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.play-artwork img { height: auto; }
-
-
-.art-gallery-credit { margin-top: .75rem; color: var(--soft); font-size: .8rem; }
-@media (min-width: 1100px) {
-  .art-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-}
+.art-picker[hidden] { display: none; }
+.art-picker button { min-height: 44px; }
+.art-picker .art-arrow { width: 44px; padding: 0; font-size: 1.2rem; }
+.art-picker [role="status"] { text-align: center; min-width: 7ch; color: var(--soft); font: .77rem var(--mono); }
+.art-picker .art-roll { justify-self: end; padding-inline: .55rem; font-size: .85rem; }
+.art-roll span { font-size: 1.1rem; line-height: 1; }
+.art-carousel { min-width: 0; }
+.play-gallery--smaller .art-carousel { max-width: 26rem; }
