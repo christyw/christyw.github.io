@@ -281,7 +281,7 @@ write('now/index.html', page({title:'Now', path:'/now/', description:'A short up
 
 const biography = headline('A bit about me') +
   `<div class="prose" id="interests">${profile.biography.map(p=>'<p>' + p + '</p>').join('')}
-    <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I’m a data engineer at OpenAI. And I’ve lived in New York and San Francisco.</p>
+    <p>Previously I worked on Airbnb.org, supporting disaster response and emergency housing. These days I work on AI safety at OpenAI. And I’ve lived in New York and San Francisco.</p>
   </div>`;
 write('about/index.html', page({title:'About', path:'/about/', description:'Christiana Wong on Detroit, art, mathematics, and engineering.', body:biography}));
 
